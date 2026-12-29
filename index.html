@@ -1,363 +1,228 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-mode="light">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>心跳回忆 GS 同人站 · GS FAN ATLAS</title>
-<meta name="description" content="心跳回忆 Girl's Side 四部曲的同人站：资料馆、创作归档、攻略与同人连载。作者 micvchan。">
+<title>GS FAN ATLAS — 心跳回忆 Girl's Side 同人档案</title>
+<meta name="description" content="心跳回忆 Girl's Side 四部曲同人站：GS1 幸运草、GS2 海螺、GS3 樱草、GS4 风车。资料馆与创作归档。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="assets/css/theme.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/css/theme.css" rel="stylesheet">
+<script>try{if(localStorage.getItem("gs-atlas-mode")==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(e){}document.documentElement.classList.add("js")</script>
 </head>
-<body data-series="home">
+<body data-page="home">
 
-<div class="scroll-progress" id="scrollProgress"></div>
+<div class="progress" aria-hidden="true"></div>
 
-<!-- ============================ 顶栏 ============================ -->
-<header class="site-nav">
-  <div class="container d-flex align-items-center justify-content-between py-2">
-    <a class="nav-brand" href="./">
-      <span class="nav-brand-mark">GS</span>
-      <span>心跳回忆 GS 同人站</span>
-    </a>
-
-    <nav class="d-none d-lg-flex align-items-center">
-      <a class="nav-link-custom active" href="./">首页</a>
-      <a class="nav-link-custom" href="gs1/">GS1</a>
-      <a class="nav-link-custom" href="gs2/">GS2</a>
-      <a class="nav-link-custom" href="gs3/">GS3</a>
-      <a class="nav-link-custom" href="gs4/">GS4</a>
-      <a class="nav-link-custom" href="archive/">资料馆</a>
-      <a class="nav-link-custom" href="creation/">创作归档</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>GS</b><span>Fan Atlas</span></a>
+    <nav class="topnav">
+      <a href="gs1/">GS1</a>
+      <a href="gs2/">GS2</a>
+      <a href="gs3/">GS3</a>
+      <a href="gs4/">GS4</a>
+      <a href="archive/">资料馆</a>
+      <a href="creation/">创作归档</a>
     </nav>
-
     <div class="d-flex align-items-center gap-2">
-      <button class="nav-icon-btn" id="modeToggle" type="button" aria-label="切换明暗模式">
-        <svg id="modeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></svg>
-      </button>
-      <a class="nav-icon-btn d-none d-sm-grid" href="https://github.com/micvchan/gs-fan-site" target="_blank" rel="noopener" aria-label="GitHub 仓库">
-        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      </a>
-      <button class="nav-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="打开菜单">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="切到暗色"></button>
+      <button class="icon-btn menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<!-- 移动端菜单 -->
-<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" style="background:var(--paper);color:var(--ink);max-width:280px">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="menu">
   <div class="offcanvas-header">
-    <span class="footer-mark">GS FAN ATLAS</span>
+    <span class="kicker">Menu</span>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
   </div>
   <div class="offcanvas-body">
-    <div class="d-flex flex-column gap-1" style="font-size:1rem">
-      <a class="py-2" href="./">首页</a>
-      <a class="py-2" href="gs1/">GS1 · 幸运草</a>
-      <a class="py-2" href="gs2/">GS2 · 海螺</a>
-      <a class="py-2" href="gs3/">GS3 · 樱草</a>
-      <a class="py-2" href="gs4/">GS4 · 风车</a>
-      <hr class="divider-soft my-2">
-      <a class="py-2" href="archive/">资料馆</a>
-      <a class="py-2" href="creation/">创作归档</a>
-    </div>
+    <a href="gs1/">GS1 · 四叶草</a>
+    <a href="gs2/">GS2 · 海螺</a>
+    <a href="gs3/">GS3 · 樱草</a>
+    <a href="gs4/">GS4 · 风车</a>
+    <a href="archive/">资料馆</a>
+    <a href="creation/">创作归档</a>
   </div>
 </div>
 
-<!-- ============================ Hero ============================ -->
-<section class="hero">
-  <div class="hero-orbit" aria-hidden="true">
-    <svg class="orbit-item orbit-1" viewBox="0 0 100 100" fill="currentColor">
-      <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z"/>
-      <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(90 50 50)"/>
-      <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(180 50 50)"/>
-      <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(270 50 50)"/>
-    </svg>
-    <svg class="orbit-item orbit-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
-      <path d="M20 68c0-26 13-44 30-44s30 18 30 44"/>
-      <path d="M27 68c3-18 11-30 23-30s20 12 23 30"/>
-      <path d="M50 74v10"/>
-    </svg>
-    <svg class="orbit-item orbit-3" viewBox="0 0 100 100" fill="currentColor">
-      <ellipse cx="50" cy="27" rx="12" ry="17"/>
-      <ellipse cx="50" cy="27" rx="12" ry="17" transform="rotate(72 50 50)"/>
-      <ellipse cx="50" cy="27" rx="12" ry="17" transform="rotate(144 50 50)"/>
-      <ellipse cx="50" cy="27" rx="12" ry="17" transform="rotate(216 50 50)"/>
-      <ellipse cx="50" cy="27" rx="12" ry="17" transform="rotate(288 50 50)"/>
-      <circle cx="50" cy="50" r="8" fill="#fff" opacity=".85"/>
-    </svg>
-    <svg class="orbit-item orbit-4" viewBox="0 0 100 100" fill="currentColor">
-      <path d="M50 50 50 10c18 4 22 26 0 40Z"/>
-      <path d="M50 50 50 10c18 4 22 26 0 40Z" transform="rotate(90 50 50)"/>
-      <path d="M50 50 50 10c18 4 22 26 0 40Z" transform="rotate(180 50 50)"/>
-      <path d="M50 50 50 10c18 4 22 26 0 40Z" transform="rotate(270 50 50)"/>
-      <circle cx="50" cy="50" r="4"/>
-    </svg>
-  </div>
-
-  <div class="container position-relative" style="z-index:2">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-8">
-        <div class="eyebrow mb-3">Girl's Side · 1 / 2 / 3 / 4</div>
-        <h1 class="hero-title">
-          心跳回忆 <span class="font-serif">Girl's Side</span>
-          <span class="line-2">四部曲同人站</span>
-        </h1>
-        <p class="hero-lead">
-          把 GS1 到 GS4 的资料、攻略与同人创作收在一处。四个系列各有自己的主题花与颜色，
-          从这里进去，各自一册。
-        </p>
-        <div class="d-flex flex-wrap gap-2 mt-4">
-          <a href="gs1/" class="btn btn-accent rounded-pill px-4 py-2" style="font-size:.9rem">从 GS1 开始</a>
-          <a href="archive/" class="btn btn-ghost rounded-pill px-4 py-2" style="font-size:.9rem">进资料馆</a>
-        </div>
-        <p class="mt-3 mb-0 text-soft" id="continueHint" hidden style="font-size:.82rem"></p>
-      </div>
-      <div class="col-lg-4 d-none d-lg-block text-end">
-        <div class="series-dots justify-content-lg-end mb-3">
-          <a class="series-dot" data-dot="gs1" href="gs1/" title="GS1 幸运草">1</a>
-          <a class="series-dot" data-dot="gs2" href="gs2/" title="GS2 海螺">2</a>
-          <a class="series-dot" data-dot="gs3" href="gs3/" title="GS3 樱草">3</a>
-          <a class="series-dot" data-dot="gs4" href="gs4/" title="GS4 风车">4</a>
-        </div>
-        <div class="text-soft" style="font-size:.76rem;letter-spacing:.14em">FOUR SCHOOL YEARS · ONE ATLAS</div>
-      </div>
+<main>
+  <section class="hero">
+    <div class="hero-deco deco-1" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g fill="currentColor">
+          <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z"/>
+          <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(90 100 100)"/>
+          <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(180 100 100)"/>
+          <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(270 100 100)"/>
+        </g>
+        <path d="M100 104c4 32 12 52 26 70" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
     </div>
-  </div>
-</section>
-
-<hr class="divider-soft">
-
-<!-- ============================ 四系列 ============================ -->
-<section class="section" id="series">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">The Four Books</div>
-      <h2 class="section-title">四个系列，四册分开</h2>
-      <p class="section-desc">每册有自己的主题图形与配色。点进去是那一部的介绍、目录，以及资料馆与创作归档里属于它的部分。</p>
+    <div class="hero-deco deco-4" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g fill="currentColor">
+          <path d="M100 100 94 22 140 40 108 96Z"/>
+          <path d="M100 100 94 22 140 40 108 96Z" transform="rotate(90 100 100)"/>
+          <path d="M100 100 94 22 140 40 108 96Z" transform="rotate(180 100 100)"/>
+          <path d="M100 100 94 22 140 40 108 96Z" transform="rotate(270 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="5" fill="currentColor"/>
+      </svg>
     </div>
 
-    <div class="row g-3 g-lg-4">
+    <div class="hero-inner">
+      <h1 class="display"><em>Tokimeki Memorial</em>Girl's Side</h1>
+      <p class="hero-sub">四部曲 · 资料 · 创作</p>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
 
-      <!-- GS1 -->
-      <div class="col-md-6 col-xl-3 reveal">
-        <a class="series-card" href="gs1/" style="--card-accent:#4b8b3b">
-          <svg class="sc-icon" viewBox="0 0 100 100" fill="currentColor">
-            <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z"/>
-            <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(90 50 50)"/>
-            <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(180 50 50)"/>
-            <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(270 50 50)"/>
-            <path d="M49 54h2v20c4 2 9 1 12-2l-1.5-1.6c-2 2-6 3-10.5 1.6Z"/>
+  <section class="slots" aria-label="四部曲">
+    <a class="slot" href="gs1/" data-series="gs1" style="--accent:#5e9c3f">
+      <div class="slot-fig">
+        <span class="slot-num">01</span>
+        <div class="slot-motif">
+          <svg viewBox="0 0 200 200">
+            <g fill="currentColor">
+              <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z"/>
+              <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(90 100 100)"/>
+              <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(180 100 100)"/>
+              <path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(270 100 100)"/>
+            </g>
+            <path d="M100 104c4 32 12 52 26 70" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
           </svg>
-          <div class="sc-tag">01 · CLOVER</div>
-          <h3 class="sc-title">GS1 · 幸运草</h3>
-          <div class="sc-sub">振翅学园 · 首部曲</div>
-          <div class="sc-chips">
-            <span class="sc-chip">四叶草</span><span class="sc-chip">2002</span><span class="sc-chip">起点</span>
-          </div>
-          <p class="sc-desc">一切从这三年开始。四叶草的花语是「遇见」，也是这一册的底色。</p>
-          <div class="sc-foot">
-            <span>进这一册</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
+        </div>
       </div>
+      <div class="slot-body">
+        <span class="slot-en">1st Love</span>
+        <h2 class="slot-title">第一作</h2>
+        <span class="slot-motif-name">四叶草</span>
+        <div class="slot-line"></div>
+        <p class="slot-desc">入学式那天在校舍背面遇见他，四叶草的花语是「得到幸福」。</p>
+        <span class="slot-go">进入<i></i></span>
+      </div>
+    </a>
 
-      <!-- GS2 -->
-      <div class="col-md-6 col-xl-3 reveal">
-        <a class="series-card" href="gs2/" style="--card-accent:#16688f">
-          <svg class="sc-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
-            <path d="M18 70c0-28 14-46 32-46s32 18 32 46"/>
-            <path d="M26 70c4-20 12-32 24-32s20 12 24 32"/>
-            <path d="M36 70c3-13 8-20 14-20s11 7 14 20"/>
-            <path d="M50 70v12"/>
-            <path d="M44 82h12" stroke-width="3"/>
+    <a class="slot slot--flip" href="gs2/" data-series="gs2" style="--accent:#1d6f9c">
+      <div class="slot-fig">
+        <span class="slot-num">02</span>
+        <div class="slot-motif">
+          <svg viewBox="0 0 200 200">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M85.3 181.4 L72.5 178.2 L60.4 173.3 L49.3 166.9 L39.2 159.2 L30.6 150.3 L23.4 140.4 L17.9 129.8 L14.0 118.6 L12.0 107.1 L11.7 95.5 L13.2 84.1 L16.5 73.0 L21.3 62.6 L27.7 52.9 L35.5 44.3 L44.4 36.8 L54.4 30.6 L65.1 25.7 L76.4 22.4 L88.0 20.6 L99.8 20.3 L111.3 21.5 L122.5 24.2 L133.0 28.3 L142.8 33.8 L151.6 40.4" stroke-width="17"/><path d="M151.6 40.4 L159.2 48.0 L165.5 56.5 L170.4 65.6 L173.8 75.3 L175.7 85.2 L176.0 95.2 L174.9 105.0 L172.2 114.5 L168.1 123.6 L162.7 131.9 L156.1 139.4 L148.6 145.9 L140.1 151.3 L131.0 155.5 L121.3 158.5 L111.4 160.1 L101.5 160.4 L91.6 159.5 L82.1 157.3 L73.1 153.8 L64.8 149.3 L57.3 143.8 L50.8 137.4 L45.4 130.3 L41.2 122.6 L38.2 114.5" stroke-width="15"/><path d="M38.2 114.5 L36.6 106.2 L36.2 97.8 L37.1 89.5 L39.3 81.5 L42.6 73.9 L47.1 66.9 L52.5 60.6 L58.8 55.2 L65.8 50.6 L73.4 47.1 L81.3 44.6 L89.5 43.2 L97.7 42.9 L105.9 43.6 L113.7 45.4 L121.1 48.2 L128.0 51.8 L134.1 56.3 L139.5 61.5 L143.9 67.3 L147.4 73.6 L149.8 80.2 L151.2 86.9 L151.5 93.7 L150.8 100.4 L149.1 106.9" stroke-width="13"/><path d="M149.1 106.9 L146.4 113.0 L142.9 118.6 L138.5 123.6 L133.5 128.0 L127.9 131.6 L121.9 134.5 L115.6 136.5 L109.1 137.6 L102.6 137.9 L96.2 137.3 L90.0 135.9 L84.2 133.7 L78.9 130.8 L74.1 127.3 L69.9 123.2 L66.5 118.7 L63.8 113.9 L62.0 108.8 L60.9 103.6 L60.7 98.4 L61.3 93.3 L62.6 88.4 L64.7 83.8 L67.4 79.5 L70.7 75.8 L74.5 72.5" stroke-width="11"/><path d="M74.5 72.5 L78.7 69.8 L83.2 67.8 L87.9 66.3 L92.7 65.6 L97.5 65.4 L102.2 65.9 L106.7 67.0 L110.8 68.7 L114.7 70.8 L118.1 73.4 L121.0 76.3 L123.3 79.6 L125.1 83.0 L126.4 86.6 L127.0 90.3 L127.1 93.9 L126.5 97.4 L125.5 100.8 L124.0 103.9 L122.1 106.7 L119.8 109.1 L117.1 111.2 L114.3 112.9 L111.3 114.2 L108.2 115.0 L105.0 115.3" stroke-width="9"/><path d="M105.0 115.3 L102.0 115.3 L99.0 114.9 L96.2 114.0 L93.7 112.9 L91.4 111.4 L89.4 109.7 L87.8 107.8 L86.6 105.8 L85.7 103.7 L85.2 101.6 L85.0 99.5 L85.2 97.4 L85.6 95.5 L86.4 93.7 L87.4 92.1 L88.7 90.8 L90.0 89.6 L91.5 88.7 L93.1 88.1 L94.6 87.7 L96.2 87.6 L97.6 87.6 L99.0 87.9 L100.2 88.4 L101.3 89.0 L102.2 89.7" stroke-width="7"/><path d="M85.3 181.4 Q98.7 190.2 112.5 187.8" stroke-width="17"/></g>
           </svg>
-          <div class="sc-tag">02 · CONCH</div>
-          <h3 class="sc-title">GS2 · 海螺</h3>
-          <div class="sc-sub">海滨与振翅市 · 第二部</div>
-          <div class="sc-chips">
-            <span class="sc-chip">海螺</span><span class="sc-chip">2006</span><span class="sc-chip">潮声</span>
-          </div>
-          <p class="sc-desc">海螺里留着的不是声音，是再来一次的约定。这一册偏蓝，也偏夏天。</p>
-          <div class="sc-foot">
-            <span>进这一册</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
+        </div>
       </div>
+      <div class="slot-body">
+        <span class="slot-en">2nd Season</span>
+        <h2 class="slot-title">第二作</h2>
+        <span class="slot-motif-name">海螺</span>
+        <div class="slot-line"></div>
+        <p class="slot-desc">海边的约定装进螺壳，两年后再打开。</p>
+        <span class="slot-go">进入<i></i></span>
+      </div>
+    </a>
 
-      <!-- GS3 -->
-      <div class="col-md-6 col-xl-3 reveal">
-        <a class="series-card" href="gs3/" style="--card-accent:#c0557e">
-          <svg class="sc-icon" viewBox="0 0 100 100" fill="currentColor">
-            <ellipse cx="50" cy="26" rx="11" ry="16"/>
-            <ellipse cx="50" cy="26" rx="11" ry="16" transform="rotate(72 50 50)"/>
-            <ellipse cx="50" cy="26" rx="11" ry="16" transform="rotate(144 50 50)"/>
-            <ellipse cx="50" cy="26" rx="11" ry="16" transform="rotate(216 50 50)"/>
-            <ellipse cx="50" cy="26" rx="11" ry="16" transform="rotate(288 50 50)"/>
-            <circle cx="50" cy="50" r="8" fill="#e2b13c"/>
-            <circle cx="50" cy="50" r="3" fill="#fff" opacity=".7"/>
+    <a class="slot" href="gs3/" data-series="gs3" style="--accent:#cf5a86">
+      <div class="slot-fig">
+        <span class="slot-num">03</span>
+        <div class="slot-motif">
+          <svg viewBox="0 0 200 200">
+            <g fill="currentColor">
+              <ellipse cx="100" cy="56" rx="26" ry="32"/>
+              <ellipse cx="100" cy="56" rx="26" ry="32" transform="rotate(72 100 100)"/>
+              <ellipse cx="100" cy="56" rx="26" ry="32" transform="rotate(144 100 100)"/>
+              <ellipse cx="100" cy="56" rx="26" ry="32" transform="rotate(216 100 100)"/>
+              <ellipse cx="100" cy="56" rx="26" ry="32" transform="rotate(288 100 100)"/>
+            </g>
+            <circle cx="100" cy="100" r="13" fill="none" stroke="currentColor" stroke-width="5"/>
           </svg>
-          <div class="sc-tag">03 · PRIMROSE</div>
-          <h3 class="sc-title">GS3 · 樱草</h3>
-          <div class="sc-sub">吹奏乐部 · 第三部</div>
-          <div class="sc-chips">
-            <span class="sc-chip">樱草</span><span class="sc-chip">2010</span><span class="sc-chip">青春</span>
-          </div>
-          <p class="sc-desc">樱草在早春最先开，花语是青春与希望。这一册是粉的，带一点铜管的光。</p>
-          <div class="sc-foot">
-            <span>进这一册</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
+        </div>
       </div>
+      <div class="slot-body">
+        <span class="slot-en">3rd Story</span>
+        <h2 class="slot-title">第三作</h2>
+        <span class="slot-motif-name">樱草</span>
+        <div class="slot-line"></div>
+        <p class="slot-desc">吹奏乐部的窗台开满樱草，练习结束之后才是正题。</p>
+        <span class="slot-go">进入<i></i></span>
+      </div>
+    </a>
 
-      <!-- GS4 -->
-      <div class="col-md-6 col-xl-3 reveal">
-        <a class="series-card" href="gs4/" style="--card-accent:#dd8a2c">
-          <svg class="sc-icon" viewBox="0 0 100 100" fill="currentColor">
-            <path d="M50 50 50 10c18 4 22 26 0 40Z"/>
-            <path d="M50 50 50 10c18 4 22 26 0 40Z" transform="rotate(90 50 50)"/>
-            <path d="M50 50 50 10c18 4 22 26 0 40Z" transform="rotate(180 50 50)"/>
-            <path d="M50 50 50 10c18 4 22 26 0 40Z" transform="rotate(270 50 50)"/>
-            <circle cx="50" cy="50" r="4.5" fill="#3d7fb5"/>
+    <a class="slot slot--flip" href="gs4/" data-series="gs4" style="--accent:#e8830f">
+      <div class="slot-fig">
+        <span class="slot-num">04</span>
+        <div class="slot-motif">
+          <svg viewBox="0 0 200 200">
+            <g fill="currentColor">
+              <path d="M100 100 94 22 140 40 108 96Z"/>
+              <path d="M100 100 94 22 140 40 108 96Z" transform="rotate(90 100 100)"/>
+              <path d="M100 100 94 22 140 40 108 96Z" transform="rotate(180 100 100)"/>
+              <path d="M100 100 94 22 140 40 108 96Z" transform="rotate(270 100 100)"/>
+            </g>
+            <circle cx="100" cy="100" r="5" fill="currentColor"/>
           </svg>
-          <div class="sc-tag">04 · WINDMILL</div>
-          <h3 class="sc-title">GS4 · 风车</h3>
-          <div class="sc-sub">风中新篇 · 第四部</div>
-          <div class="sc-chips">
-            <span class="sc-chip">风车</span><span class="sc-chip">2021</span><span class="sc-chip">风</span>
-          </div>
-          <p class="sc-desc">风车转过四季，把振翅市的风重新吹起来。这一册是暖橙配天蓝。</p>
-          <div class="sc-foot">
-            <span>进这一册</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================ 两个大板块 ============================ -->
-<section class="section pt-0" id="portals">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Two Shelves</div>
-      <h2 class="section-title">资料馆 与 创作归档</h2>
-      <p class="section-desc">四个系列共用这两个库。资料馆放原作向的硬资料，创作归档放同人与二创。</p>
-    </div>
-
-    <div class="row g-3 g-lg-4">
-      <div class="col-md-6 reveal">
-        <a class="portal-card" href="archive/">
-          <div class="portal-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 10 12 3l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>
-            </svg>
-          </div>
-          <div>
-            <h3>资料馆</h3>
-            <p>角色档案、事件与 CG 表、数值与攻略、原作台词索引。按系列分柜，能查、能对。</p>
-            <div class="mt-2" style="font-size:.78rem;color:var(--accent)">按 GS1–GS4 分柜 →</div>
-          </div>
-        </a>
-      </div>
-      <div class="col-md-6 reveal">
-        <a class="portal-card" href="creation/">
-          <div class="portal-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-            </svg>
-          </div>
-          <div>
-            <h3>创作归档</h3>
-            <p>同人连载、回合存档、未采用稿。按系列和作品分卷，标好进度与时间线。</p>
-            <div class="mt-2" style="font-size:.78rem;color:var(--accent)">按系列分卷 →</div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ 关于本站 ============================ -->
-<section class="section pt-0">
-  <div class="container">
-    <div class="p-4 p-lg-5 rounded-4 reveal" style="background:var(--paper-2);border:1px solid var(--line)">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-7">
-          <div class="eyebrow mb-2">About</div>
-          <h2 class="section-title" style="font-size:1.4rem">这是一个还在长的站</h2>
-          <p class="text-soft mb-0" style="font-size:.9rem;line-height:1.95">
-            现在是骨架阶段：首页、四个系列页、两个库的入口都已经立好，目录项先挂着，
-            内容按系列一点点补。站里不放游戏原始素材，图形都是自己画的。
-          </p>
-        </div>
-        <div class="col-lg-5">
-          <div class="d-flex flex-column gap-2" style="font-size:.86rem">
-            <div class="d-flex justify-content-between py-2" style="border-bottom:1px dashed var(--line)">
-              <span class="text-soft">建站</span><span>2026 年 12 月</span>
-            </div>
-            <div class="d-flex justify-content-between py-2" style="border-bottom:1px dashed var(--line)">
-              <span class="text-soft">作者</span><span>micvchan</span>
-            </div>
-            <div class="d-flex justify-content-between py-2">
-              <span class="text-soft">性质</span><span>非官方粉丝站</span>
-            </div>
-          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+      <div class="slot-body">
+        <span class="slot-en">4th Heart</span>
+        <h2 class="slot-title">第四作</h2>
+        <span class="slot-motif-name">风车</span>
+        <div class="slot-line"></div>
+        <p class="slot-desc">风车转起来的时候，故事从头开始。</p>
+        <span class="slot-go">进入<i></i></span>
+      </div>
+    </a>
+  </section>
 
-<!-- ============================ 页脚 ============================ -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-6">
-        <div class="footer-mark mb-2">GS FAN ATLAS</div>
-        <div class="footer-note">
-          《心跳回忆 Girl's Side》系列角色与设定版权归 KONAMI 所有。<br>
-          本站为非官方同人站，不作商业用途，站内图形均为自制。
-        </div>
+  <section class="section fade">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="idx">Library</span>
+        <h2>资料馆</h2>
       </div>
-      <div class="col-md-6 text-md-end">
-        <div class="d-flex gap-3 justify-content-md-end" style="font-size:.8rem">
-          <a href="gs1/">GS1</a><a href="gs2/">GS2</a><a href="gs3/">GS3</a><a href="gs4/">GS4</a>
-          <a href="archive/">资料馆</a><a href="creation/">创作归档</a>
-        </div>
-        <div class="mt-3" style="font-size:.76rem">© 2026 micvchan</div>
+      <div class="cases" style="border-top:0">
+        <a class="case" href="archive/?series=gs1"><h3>人物档案<em>Character</em></h3></a>
+        <a class="case" href="archive/?series=gs2"><h3>场景与地名<em>Place</em></h3></a>
+        <a class="case" href="archive/?series=gs3"><h3>事件与日历<em>Event</em></h3></a>
+        <a class="case" href="archive/?series=gs4"><h3>服装与小物<em>Wardrobe</em></h3></a>
+      </div>
+      <a class="btn btn-sm mt-5" href="archive/">全部资料</a>
+    </div>
+  </section>
+
+  <section class="section fade" style="border-bottom:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="idx">Works</span>
+        <h2>创作归档</h2>
+      </div>
+      <div class="toc">
+        <a class="toc-row" href="creation/"><span class="no">01</span><span class="nm">GS1 卷<em>连载 · 短篇 · 未采用稿</em></span><span class="go">打开</span></a>
+        <a class="toc-row" href="creation/"><span class="no">02</span><span class="nm">GS2 卷<em>连载 · 短篇 · 未采用稿</em></span><span class="go">打开</span></a>
+        <a class="toc-row" href="creation/"><span class="no">03</span><span class="nm">GS3 卷<em>连载 · 短篇 · 未采用稿</em></span><span class="go">打开</span></a>
+        <a class="toc-row" href="creation/"><span class="no">04</span><span class="nm">GS4 卷<em>连载 · 短篇 · 未采用稿</em></span><span class="go">打开</span></a>
       </div>
     </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand" style="margin-bottom:14px"><b>GS</b><span>Fan Atlas</span></div>
+      <small>非官方粉丝站 · 站内图形均自制<br>《ときめきメモリアル Girl's Side》© KONAMI</small>
+    </div>
+    <nav>
+      <a href="gs1/">GS1</a><a href="gs2/">GS2</a><a href="gs3/">GS3</a><a href="gs4/">GS4</a><a href="archive/">资料馆</a><a href="creation/">创作归档</a>
+    </nav>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-</button>
-
-<!-- 目录详情弹层 -->
-<div class="modal fade" id="tocModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title font-serif" id="tocModalTitle">模块</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
-      </div>
-      <div class="modal-body" id="tocModalBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-sm rounded-pill px-3" data-bs-dismiss="modal" style="border:1px solid var(--line);color:var(--ink)">知道了</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

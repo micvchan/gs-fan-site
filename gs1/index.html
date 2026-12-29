@@ -1,337 +1,189 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-mode="light">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GS1 · 幸运草 —— 心跳回忆 GS 同人站</title>
-<meta name="description" content="心跳回忆 Girl's Side 第一部的同人站分册：四叶草主题，收录系列概览、角色档案、事件与 CG、攻略数值、同人连载。">
+<title>GS1 四叶草 — GS FAN ATLAS</title>
+<meta name="description" content="心跳回忆 Girl's Side 1st Love 资料与创作归档，四叶草记念。">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="../assets/css/theme.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="../assets/css/theme.css" rel="stylesheet">
+<script>try{if(localStorage.getItem("gs-atlas-mode")==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(e){}document.documentElement.classList.add("js")</script>
 </head>
-<body data-series="gs1">
+<body data-series="gs1" data-page="gs1">
 
-<div class="scroll-progress" id="scrollProgress"></div>
+<div class="progress" aria-hidden="true"></div>
 
-<header class="site-nav">
-  <div class="container d-flex align-items-center justify-content-between py-2">
-    <a class="nav-brand" href="../">
-      <span class="nav-brand-mark">GS</span>
-      <span>心跳回忆 GS 同人站</span>
-    </a>
-    <nav class="d-none d-lg-flex align-items-center">
-      <a class="nav-link-custom" href="../">首页</a>
-      <a class="nav-link-custom active" href="./">GS1</a>
-      <a class="nav-link-custom" href="../gs2/">GS2</a>
-      <a class="nav-link-custom" href="../gs3/">GS3</a>
-      <a class="nav-link-custom" href="../gs4/">GS4</a>
-      <a class="nav-link-custom" href="../archive/">资料馆</a>
-      <a class="nav-link-custom" href="../creation/">创作归档</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>GS</b><span>Fan Atlas</span></a>
+    <nav class="topnav">
+      <a href="../gs1/" class="active">GS1</a>
+      <a href="../gs2/">GS2</a>
+      <a href="../gs3/">GS3</a>
+      <a href="../gs4/">GS4</a>
+      <a href="../archive/">资料馆</a>
+      <a href="../creation/">创作归档</a>
     </nav>
     <div class="d-flex align-items-center gap-2">
-      <button class="nav-icon-btn" id="modeToggle" type="button" aria-label="切换明暗模式">
-        <svg id="modeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></svg>
-      </button>
-      <button class="nav-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="打开菜单">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="切到暗色"></button>
+      <button class="icon-btn menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" style="background:var(--paper);color:var(--ink);max-width:280px">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="menu">
   <div class="offcanvas-header">
-    <span class="footer-mark">GS FAN ATLAS</span>
+    <span class="kicker">Menu</span>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
   </div>
   <div class="offcanvas-body">
-    <div class="d-flex flex-column gap-1">
-      <a class="py-2" href="../">首页</a>
-      <a class="py-2" href="./">GS1 · 幸运草</a>
-      <a class="py-2" href="../gs2/">GS2 · 海螺</a>
-      <a class="py-2" href="../gs3/">GS3 · 樱草</a>
-      <a class="py-2" href="../gs4/">GS4 · 风车</a>
-      <hr class="divider-soft my-2">
-      <a class="py-2" href="../archive/">资料馆</a>
-      <a class="py-2" href="../creation/">创作归档</a>
-    </div>
+    <a href="../gs1/">GS1 · 四叶草</a>
+    <a href="../gs2/">GS2 · 海螺</a>
+    <a href="../gs3/">GS3 · 樱草</a>
+    <a href="../gs4/">GS4 · 风车</a>
+    <a href="../archive/">资料馆</a>
+    <a href="../creation/">创作归档</a>
   </div>
 </div>
 
-<!-- ============================ 系列 Hero ============================ -->
-<section class="series-hero">
-  <div class="container">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-7 series-hero-inner">
-        <div class="eyebrow">Book 01 · Clover</div>
-        <h1 class="series-hero-title">GS1 · 幸运草</h1>
-        <div class="series-hero-sub">振翅学园 · 首部曲</div>
-        <p class="series-hero-desc">
-          一切的起点。三年高中生活从振翅学园开始，第一部定下了这个系列的全部节奏：
-          白天上课、社团、打工，周末约会、攒时尚度、猜他今天在想什么。四叶草的花语是"遇见"，
-          这一册的绿就是这个意思。
-        </p>
-        <div class="motif-keys">
-          <span class="motif-key">四叶草</span>
-          <span class="motif-key">振翅学园</span>
-          <span class="motif-key">2002 起点</span>
-          <span class="motif-key">青春三年</span>
+<main>
+  <section class="page-hero">
+    <div class="page-hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><g fill="currentColor">
+<path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z"/>
+<path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(90 100 100)"/>
+<path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(180 100 100)"/>
+<path d="M100 100C100 72 86 48 64 43c-15-3-27 8-25 24 3 23 30 36 61 33Z" transform="rotate(270 100 100)"/>
+</g><path d="M100 104c4 32 12 52 26 70" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="page-hero-inner">
+      <div class="num">01</div>
+      <h1 class="display">四叶草<small>Girl's Side 1st Love</small></h1>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="本册目录">
+    <div class="wrap">
+      <a href="#overview">概览</a>
+      <a href="#character">人物</a>
+      <a href="#place">场景</a>
+      <a href="#event">事件</a>
+      <a href="#wardrobe">服装</a>
+      <a href="#guide">攻略</a>
+    </div>
+  </nav>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="fade">
+          <p>振翅学园的高中三年，从入学式早晨的校舍背面开始。四叶草是本作的记念物，也是这三年里唯一不需要说出口的暗号。</p>
+          <p>资料按人物、场景、事件、服装、攻略分五类归档，全部为原作资料整理，不含游戏原始素材。</p>
         </div>
-      </div>
-      <div class="col-lg-5">
-        <svg class="series-motif" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
-          <g class="pulse">
-            <g transform="translate(100 100) scale(1.55) translate(-50 -50)">
-              <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z"/>
-              <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(90 50 50)"/>
-              <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(180 50 50)"/>
-              <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(270 50 50)"/>
-              <path d="M48.6 54h2.8v22c5 2.6 11 1.4 14.6-2l-1.8-2c-2.6 2.6-7.4 3.6-12 1.6Z"/>
-            </g>
-          </g>
-          <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1" opacity=".18" stroke-dasharray="6 10"/>
-        </svg>
+        <dl class="intro-meta fade">
+          <div><dt>Motif</dt><dd>四叶草</dd></div>
+          <div><dt>Stage</dt><dd>振翅市 · 振翅学园</dd></div>
+          <div><dt>Platform</dt><dd>PS2 → DS → Switch</dd></div>
+          <div><dt>Status</dt><dd>收录中</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="sub-nav">
-  <div class="container sub-nav-inner">
-    <a href="#intro">介绍</a>
-    <a href="#toc">目录</a>
-    <a href="#related">资料与创作</a>
-  </div>
-</div>
-
-<!-- ============================ 介绍 ============================ -->
-<section class="section" id="intro">
-  <div class="container">
-    <div class="row g-4 g-lg-5">
-      <div class="col-lg-8 reveal">
-        <div class="eyebrow mb-2">Introduction</div>
-        <h2 class="section-title">这一册收什么</h2>
-        <p class="text-soft" style="font-size:.95rem;line-height:2">
-          首部曲的资料在四部里最需要整理。系统多、数值细、事件条件绕，还夹着一堆只出现一次的
-          限定事件。所以这一册的目录按「能直接拿来用」的顺序排：先看概览定框架，再查角色与事件，
-          最后才是攻略表和同人。
-        </p>
-        <p class="text-soft" style="font-size:.95rem;line-height:2">
-          同人部分按原作开场链条起——入学式那天在旧校舍背面遇到的那个人，是这一部所有故事的开头。
-          本站的同人一律走这个起点，不跳、不提前收线。
-        </p>
+  <section class="section" id="character">
+    <div class="wrap">
+      <div class="section-head fade">
+        <span class="idx">01</span>
+        <h2>人物</h2>
       </div>
-      <div class="col-lg-4 reveal">
-        <div class="p-3 rounded-4" style="background:var(--paper-2);border:1px solid var(--line)">
-          <div class="eyebrow mb-2">快览</div>
-          <div class="d-flex flex-column gap-2" style="font-size:.86rem">
-            <div class="d-flex justify-content-between"><span class="text-soft">系列</span><span>第 1 部</span></div>
-            <div class="d-flex justify-content-between"><span class="text-soft">主题图形</span><span>四叶草</span></div>
-            <div class="d-flex justify-content-between"><span class="text-soft">舞台</span><span>振翅学园</span></div>
-            <div class="d-flex justify-content-between"><span class="text-soft">时间线</span><span>三年 / 逐月</span></div>
-            <div class="d-flex justify-content-between"><span class="text-soft">状态</span><span style="color:var(--accent)">整理中</span></div>
-          </div>
-        </div>
+      <div class="toc fade">
+        <div class="toc-row"><span class="no">01</span><span class="nm">叶月珪</span></div>
+        <div class="toc-row"><span class="no">02</span><span class="nm">守村樱弥</span></div>
+        <div class="toc-row"><span class="no">03</span><span class="nm">三原色</span></div>
+        <div class="toc-row"><span class="no">04</span><span class="nm">铃鹿和马</span></div>
+        <div class="toc-row"><span class="no">05</span><span class="nm">日比谷涉</span></div>
+        <div class="toc-row"><span class="no">06</span><span class="nm">冰室零一</span></div>
+        <div class="toc-row"><span class="no">07</span><span class="nm">其他角色</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============================ 目录 ============================ -->
-<section class="section pt-0" id="toc">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Contents</div>
-      <h2 class="section-title">目录</h2>
-      <p class="section-desc">六个模块，点开看要收什么。现在是骨架，内容陆续往里填。</p>
-    </div>
-
-    <div class="row g-3">
-      <div class="col-md-6 col-xl-4 reveal">
-        <button class="toc-card" type="button" data-toc="系列概览"
-          data-toc-desc="先立框架：这一部的舞台、三年时间轴、核心系统（上课、社团、打工、时尚度、情报）怎么转。给第一次接触 GS1 的人一条最短的理解路径。"
-          data-toc-plan="时间轴总表 · 系统一览 · 每月关键节点 · 新手指路">
-          <div class="toc-card-top">
-            <span class="toc-idx">01</span>
-            <span class="toc-badge"><span class="dot"></span>骨架</span>
-          </div>
-          <h3>系列概览</h3>
-          <p>舞台、时间轴、系统框架。先知道这三年是怎么被切成一格一格的。</p>
-          <div class="toc-more">看收录范围
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </button>
+  </section>
+  <section class="section" id="place">
+    <div class="wrap">
+      <div class="section-head fade">
+        <span class="idx">02</span>
+        <h2>场景</h2>
       </div>
-
-      <div class="col-md-6 col-xl-4 reveal">
-        <button class="toc-card" type="button" data-toc="角色档案"
-          data-toc-desc="可攻略人物与主要配角，一人一页：基本资料、性格、喜欢的礼物与场所、好感事件触发条件、称呼与称呼变化。写法以原作资料为准，缺口标待补。"
-          data-toc-plan="可攻略人物名录 · 配角名录 · 偏好对照表 · 攻略条件索引">
-          <div class="toc-card-top">
-            <span class="toc-idx">02</span>
-            <span class="toc-badge"><span class="dot"></span>骨架</span>
-          </div>
-          <h3>角色档案</h3>
-          <p>一人一页，资料、偏好与好感条件。缺口处明确标「待补」。</p>
-          <div class="toc-more">看收录范围
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </button>
-      </div>
-
-      <div class="col-md-6 col-xl-4 reveal">
-        <button class="toc-card" type="button" data-toc="事件与 CG"
-          data-toc-desc="按月份和条件整理的事件表：什么时候出现、触发要满足什么、对应哪张 CG 或哪段 ADV、错过了还能不能补。"
-          data-toc-plan="逐月事件表 · 条件速查 · CG 与 ADV 清单 · 错过回收路径">
-          <div class="toc-card-top">
-            <span class="toc-idx">03</span>
-            <span class="toc-badge"><span class="dot"></span>骨架</span>
-          </div>
-          <h3>事件与 CG</h3>
-          <p>什么时候出、要什么条件、对应哪张图。错过的也给回收路径。</p>
-          <div class="toc-more">看收录范围
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </button>
-      </div>
-
-      <div class="col-md-6 col-xl-4 reveal">
-        <button class="toc-card" type="button" data-toc="攻略与数值"
-          data-toc-desc="逐周颗粒度的路线攻略：每周指令、当月采购、打工排班、数值目标、换装规则。目标是照着念就能玩，不用边玩边算。"
-          data-toc-plan="逐月路线 · 每周指令 · 当月采购清单 · 打工与收入 · 数值对照">
-          <div class="toc-card-top">
-            <span class="toc-idx">04</span>
-            <span class="toc-badge"><span class="dot"></span>骨架</span>
-          </div>
-          <h3>攻略与数值</h3>
-          <p>按周排到能直接照着做：指令、采购、打工、数值。</p>
-          <div class="toc-more">看收录范围
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </button>
-      </div>
-
-      <div class="col-md-6 col-xl-4 reveal">
-        <button class="toc-card" type="button" data-toc="同人连载"
-          data-toc-desc="本站原创，第三人称群像。严格接原作开场链条起笔，保留原作人物、校规、地点与三年时间轴，只把联络与情报载体换到现代手机时代。"
-          data-toc-plan="连载目录（按幕）· 时间线对照 · 人物视角索引 · 未采用稿">
-          <div class="toc-card-top">
-            <span class="toc-idx">05</span>
-            <span class="toc-badge"><span class="dot"></span>骨架</span>
-          </div>
-          <h3>同人连载</h3>
-          <p>群像第三人称，从入学式那天写起。按幕编号，进度标在目录上。</p>
-          <div class="toc-more">看收录范围
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </button>
-      </div>
-
-      <div class="col-md-6 col-xl-4 reveal">
-        <button class="toc-card" type="button" data-toc="素材与索引"
-          data-toc-desc="站内自绘图形的源文件说明、术语表、系列缩写与梗概。也放一些对照用的索引，方便写东西时查词。"
-          data-toc-plan="自绘图形说明 · 术语表 · 人名与称呼对照 · 常见缩写">
-          <div class="toc-card-top">
-            <span class="toc-idx">06</span>
-            <span class="toc-badge"><span class="dot"></span>骨架</span>
-          </div>
-          <h3>素材与索引</h3>
-          <p>自绘图形的用法、术语表、人名称呼对照。写东西时查词用。</p>
-          <div class="toc-more">看收录范围
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-        </button>
+      <div class="toc fade">
+        <div class="toc-row"><span class="no">01</span><span class="nm">振翅学园</span></div>
+        <div class="toc-row"><span class="no">02</span><span class="nm">振翅市</span></div>
+        <div class="toc-row"><span class="no">03</span><span class="nm">新振翅站</span></div>
+        <div class="toc-row"><span class="no">04</span><span class="nm">振翅山</span></div>
+        <div class="toc-row"><span class="no">05</span><span class="nm">花火大会</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+  <section class="section" id="event">
+    <div class="wrap">
+      <div class="section-head fade">
+        <span class="idx">03</span>
+        <h2>事件</h2>
+      </div>
+      <div class="toc fade">
+        <div class="toc-row"><span class="no">01</span><span class="nm">入学式</span></div>
+        <div class="toc-row"><span class="no">02</span><span class="nm">文化祭</span></div>
+        <div class="toc-row"><span class="no">03</span><span class="nm">圣诞节</span></div>
+        <div class="toc-row"><span class="no">04</span><span class="nm">情人节</span></div>
+        <div class="toc-row"><span class="no">05</span><span class="nm">毕业式</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="wardrobe">
+    <div class="wrap">
+      <div class="section-head fade">
+        <span class="idx">04</span>
+        <h2>服装</h2>
+      </div>
+      <div class="toc fade">
+        <div class="toc-row"><span class="no">01</span><span class="nm">制服</span></div>
+        <div class="toc-row"><span class="no">02</span><span class="nm">私服</span></div>
+        <div class="toc-row"><span class="no">03</span><span class="nm">浴衣</span></div>
+        <div class="toc-row"><span class="no">04</span><span class="nm">礼服</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head fade">
+        <span class="idx">05</span>
+        <h2>攻略</h2>
+      </div>
+      <div class="toc fade">
+        <div class="toc-row"><span class="no">01</span><span class="nm">数值</span></div>
+        <div class="toc-row"><span class="no">02</span><span class="nm">打工</span></div>
+        <div class="toc-row"><span class="no">03</span><span class="nm">采购</span></div>
+        <div class="toc-row"><span class="no">04</span><span class="nm">约会</span></div>
+        <div class="toc-row"><span class="no">05</span><span class="nm">事件表</span></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-<!-- ============================ 相关 ============================ -->
-<section class="section pt-0" id="related">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Cross Links</div>
-      <h2 class="section-title">在别的库里找 GS1</h2>
-      <p class="section-desc">同一份资料会同时出现在系列页和公共库里。公共库按类别收，系列页按这一部收。</p>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand" style="margin-bottom:14px"><b>GS</b><span>Fan Atlas</span></div>
+      <small>非官方粉丝站 · 站内图形均自制<br>《ときめきメモリアル Girl's Side》© KONAMI</small>
     </div>
-    <div class="row g-3">
-      <div class="col-md-6 reveal">
-        <a class="portal-card" href="../archive/?series=gs1">
-          <div class="portal-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
-          </div>
-          <div>
-            <h3>资料馆 · GS1 柜</h3>
-            <p>角色、事件、数值、台词索引。带筛选，直接落到这一部。</p>
-          </div>
-        </a>
-      </div>
-      <div class="col-md-6 reveal">
-        <a class="portal-card" href="../creation/?series=gs1">
-          <div class="portal-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          </div>
-          <div>
-            <h3>创作归档 · GS1 卷</h3>
-            <p>连载、回合存档、未采用稿。按幕编号，标着进度。</p>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <div class="pager">
-      <a class="pager-link prev" href="../">
-        <div class="p-label">Back</div>
-        <div class="p-name">回首页</div>
-      </a>
-      <a class="pager-link next" href="../gs2/">
-        <div class="p-label">Next Book</div>
-        <div class="p-name">GS2 · 海螺</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-6">
-        <div class="footer-mark mb-2">GS FAN ATLAS</div>
-        <div class="footer-note">
-          《心跳回忆 Girl's Side》系列角色与设定版权归 KONAMI 所有。<br>
-          本站为非官方同人站，不作商业用途，站内图形均为自制。
-        </div>
-      </div>
-      <div class="col-md-6 text-md-end">
-        <div class="d-flex gap-3 justify-content-md-end" style="font-size:.8rem">
-          <a href="../gs1/">GS1</a><a href="../gs2/">GS2</a><a href="../gs3/">GS3</a><a href="../gs4/">GS4</a>
-        </div>
-        <div class="mt-3" style="font-size:.76rem">© 2026 micvchan</div>
-      </div>
-    </div>
+    <nav>
+      <a href="../gs1/">GS1</a><a href="../gs2/">GS2</a><a href="../gs3/">GS3</a><a href="../gs4/">GS4</a><a href="../archive/">资料馆</a><a href="../creation/">创作归档</a>
+    </nav>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-</button>
-
-<div class="modal fade" id="tocModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title font-serif" id="tocModalTitle">模块</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
-      </div>
-      <div class="modal-body" id="tocModalBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-sm rounded-pill px-3" data-bs-dismiss="modal" style="border:1px solid var(--line);color:var(--ink)">知道了</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
 </html>

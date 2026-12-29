@@ -1,332 +1,123 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-mode="light">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>创作归档 —— 心跳回忆 GS 同人站</title>
-<meta name="description" content="心跳回忆 Girl's Side 四部曲的同人创作归档：同人连载、短篇、设定笔记与未采用稿。按系列分卷。">
+<title>创作归档 — GS FAN ATLAS</title>
+<meta name="description" content="四部曲同人的连载、短篇与未采用稿。">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="../assets/css/theme.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="../assets/css/theme.css" rel="stylesheet">
+<script>try{if(localStorage.getItem("gs-atlas-mode")==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(e){}document.documentElement.classList.add("js")</script>
 </head>
-<body data-series="home">
+<body data-series="" data-page="creation">
 
-<div class="scroll-progress" id="scrollProgress"></div>
+<div class="progress" aria-hidden="true"></div>
 
-<header class="site-nav">
-  <div class="container d-flex align-items-center justify-content-between py-2">
-    <a class="nav-brand" href="../">
-      <span class="nav-brand-mark">GS</span>
-      <span>心跳回忆 GS 同人站</span>
-    </a>
-    <nav class="d-none d-lg-flex align-items-center">
-      <a class="nav-link-custom" href="../">首页</a>
-      <a class="nav-link-custom" href="../gs1/">GS1</a>
-      <a class="nav-link-custom" href="../gs2/">GS2</a>
-      <a class="nav-link-custom" href="../gs3/">GS3</a>
-      <a class="nav-link-custom" href="../gs4/">GS4</a>
-      <a class="nav-link-custom" href="../archive/">资料馆</a>
-      <a class="nav-link-custom active" href="./">创作归档</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>GS</b><span>Fan Atlas</span></a>
+    <nav class="topnav">
+      <a href="../gs1/">GS1</a>
+      <a href="../gs2/">GS2</a>
+      <a href="../gs3/">GS3</a>
+      <a href="../gs4/">GS4</a>
+      <a href="../archive/">资料馆</a>
+      <a href="../creation/" class="active">创作归档</a>
     </nav>
     <div class="d-flex align-items-center gap-2">
-      <button class="nav-icon-btn" id="modeToggle" type="button" aria-label="切换明暗模式">
-        <svg id="modeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></svg>
-      </button>
-      <button class="nav-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="打开菜单">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="切到暗色"></button>
+      <button class="icon-btn menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" style="background:var(--paper);color:var(--ink);max-width:280px">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="menu">
   <div class="offcanvas-header">
-    <span class="footer-mark">GS FAN ATLAS</span>
+    <span class="kicker">Menu</span>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
   </div>
   <div class="offcanvas-body">
-    <div class="d-flex flex-column gap-1">
-      <a class="py-2" href="../">首页</a>
-      <a class="py-2" href="../gs1/">GS1 · 幸运草</a>
-      <a class="py-2" href="../gs2/">GS2 · 海螺</a>
-      <a class="py-2" href="../gs3/">GS3 · 樱草</a>
-      <a class="py-2" href="../gs4/">GS4 · 风车</a>
-      <hr class="divider-soft my-2">
-      <a class="py-2" href="../archive/">资料馆</a>
-      <a class="py-2" href="./">创作归档</a>
-    </div>
+    <a href="../gs1/">GS1 · 四叶草</a>
+    <a href="../gs2/">GS2 · 海螺</a>
+    <a href="../gs3/">GS3 · 樱草</a>
+    <a href="../gs4/">GS4 · 风车</a>
+    <a href="../archive/">资料馆</a>
+    <a href="../creation/">创作归档</a>
   </div>
 </div>
 
-<section class="hero" style="padding-bottom:1.5rem">
-  <div class="container position-relative" style="z-index:2">
-    <div class="row g-4 align-items-end">
-      <div class="col-lg-8">
-        <div class="eyebrow mb-3">Creation</div>
-        <h1 class="hero-title" style="font-size:clamp(2rem,4.4vw,3.2rem)">
-          创作归档
-          <span class="line-2">同人与未采用稿</span>
-        </h1>
-        <p class="hero-lead">
-          四个系列各一卷，卷内按作品分。连载按幕编号、标着写到哪，
-          未采用稿也留在这里，不删——它们说明这条路为什么没走。
-        </p>
+<main>
+  <section class="page-head">
+    <div class="wrap d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <div class="kicker">Works</div>
+        <h1 class="display">创作归档</h1>
       </div>
-      <div class="col-lg-4">
-        <div class="d-flex gap-3 justify-content-lg-end">
-          <div class="text-center">
-            <div class="font-serif" style="font-size:1.8rem;color:var(--accent)">4</div>
-            <div class="text-soft" style="font-size:.74rem;letter-spacing:.1em">卷</div>
-          </div>
-          <div class="text-center">
-            <div class="font-serif" style="font-size:1.8rem;color:var(--accent)">12</div>
-            <div class="text-soft" style="font-size:.74rem;letter-spacing:.1em">作品位</div>
-          </div>
-          <div class="text-center">
-            <div class="font-serif" style="font-size:1.8rem;color:var(--accent)">0</div>
-            <div class="text-soft" style="font-size:.74rem;letter-spacing:.1em">已发布</div>
-          </div>
-        </div>
+      <div class="chips">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="gs1" aria-pressed="false">GS1</button>
+        <button class="chip" data-filter="gs2" aria-pressed="false">GS2</button>
+        <button class="chip" data-filter="gs3" aria-pressed="false">GS3</button>
+        <button class="chip" data-filter="gs4" aria-pressed="false">GS4</button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="sub-nav" style="top:61px">
-  <div class="container d-flex flex-wrap align-items-center gap-2 py-2">
-    <div class="filter-chips" id="seriesFilter">
-      <button class="filter-chip active" data-filter="all" type="button">全部</button>
-      <button class="filter-chip" data-filter="gs1" type="button">GS1</button>
-      <button class="filter-chip" data-filter="gs2" type="button">GS2</button>
-      <button class="filter-chip" data-filter="gs3" type="button">GS3</button>
-      <button class="filter-chip" data-filter="gs4" type="button">GS4</button>
+  <section class="section" style="padding-top:36px">
+    <div class="wrap">
+      <div class="vol" data-series-tag="gs1">
+        <div class="vol-head"><h3>GS1 卷</h3><span>Four-leaf</span></div>
+        <div class="vol-rows">
+          <div class="vol-item"><div class="k">连载</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">短篇</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">未采用稿</div><div class="v">—</div></div>
+        </div>
+      </div>
+      <div class="vol" data-series-tag="gs2">
+        <div class="vol-head"><h3>GS2 卷</h3><span>Shell</span></div>
+        <div class="vol-rows">
+          <div class="vol-item"><div class="k">连载</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">短篇</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">未采用稿</div><div class="v">—</div></div>
+        </div>
+      </div>
+      <div class="vol" data-series-tag="gs3">
+        <div class="vol-head"><h3>GS3 卷</h3><span>Primrose</span></div>
+        <div class="vol-rows">
+          <div class="vol-item"><div class="k">连载</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">短篇</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">未采用稿</div><div class="v">—</div></div>
+        </div>
+      </div>
+      <div class="vol" data-series-tag="gs4">
+        <div class="vol-head"><h3>GS4 卷</h3><span>Pinwheel</span></div>
+        <div class="vol-rows">
+          <div class="vol-item"><div class="k">连载</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">短篇</div><div class="v">—</div></div>
+          <div class="vol-item"><div class="k">未采用稿</div><div class="v">—</div></div>
+        </div>
+      </div>
+      <div class="mt-5" style="font-size:12px;letter-spacing:.18em;color:var(--ink-3)" data-empty>暂无收录</div>
     </div>
-    <div class="ms-auto text-soft" style="font-size:.76rem">全部作品仍在校对与整理中</div>
-  </div>
-</div>
+  </section>
+</main>
 
-<section class="section" style="padding-top:2.5rem">
-  <div class="container" id="volGrid">
-
-    <!-- GS1 卷 -->
-    <div class="mb-5 vol-block" data-series="gs1" style="--vol-accent:#4b8b3b">
-      <div class="vol-head">
-        <span class="vol-mark">01</span>
-        <div>
-          <h2>GS1 卷 · 幸运草</h2>
-          <div class="vol-sub">CLOVER VOLUME</div>
-        </div>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 连载</span>
-            <h4>幸运草 · 第一幕起</h4>
-            <p>群像第三人称，从入学式那天写在旧校舍背面遇见的那个人起笔。</p>
-            <div class="progress-line"><span style="width:0%"></span></div>
-            <div class="work-meta"><span>进度 0 / 待定</span><span>骨架</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 短篇</span>
-            <h4>短篇位</h4>
-            <p>单篇完结的小故事，围绕一个场所或一次放学后的对话。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">○ 未采用稿</span>
-            <h4>废稿与设定笔记</h4>
-            <p>没走成的那几条线、被换掉的开场、人物小传的旧版本。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-      </div>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand" style="margin-bottom:14px"><b>GS</b><span>Fan Atlas</span></div>
+      <small>非官方粉丝站 · 站内图形均自制<br>《ときめきメモリアル Girl's Side》© KONAMI</small>
     </div>
-
-    <!-- GS2 卷 -->
-    <div class="mb-5 vol-block" data-series="gs2" style="--vol-accent:#16688f">
-      <div class="vol-head">
-        <span class="vol-mark">02</span>
-        <div>
-          <h2>GS2 卷 · 海螺</h2>
-          <div class="vol-sub">CONCH VOLUME</div>
-        </div>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 连载</span>
-            <h4>海螺 · 第一幕起</h4>
-            <p>从海边那件没说清的事起笔，旧事一步步解开，不抢在相认之前。</p>
-            <div class="progress-line"><span style="width:0%"></span></div>
-            <div class="work-meta"><span>进度 0 / 待定</span><span>骨架</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 短篇</span>
-            <h4>短篇位</h4>
-            <p>海边、夏天、只发生一次的那种对话。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">○ 未采用稿</span>
-            <h4>废稿与设定笔记</h4>
-            <p>换过的开局、砍掉的支线、人物的旧设定。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- GS3 卷 -->
-    <div class="mb-5 vol-block" data-series="gs3" style="--vol-accent:#c0557e">
-      <div class="vol-head">
-        <span class="vol-mark">03</span>
-        <div>
-          <h2>GS3 卷 · 樱草</h2>
-          <div class="vol-sub">PRIMROSE VOLUME</div>
-        </div>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 连载</span>
-            <h4>樱草 · 第一幕起</h4>
-            <p>以吹奏乐部日常为主轴，练习、合奏、演出，人物在正式场合之外怎么说话。</p>
-            <div class="progress-line"><span style="width:0%"></span></div>
-            <div class="work-meta"><span>进度 0 / 待定</span><span>骨架</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 短篇</span>
-            <h4>短篇位</h4>
-            <p>排练厅、乐器、比赛前一晚。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">○ 未采用稿</span>
-            <h4>废稿与设定笔记</h4>
-            <p>部活设定、曲目单、被换掉的人物关系。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- GS4 卷 -->
-    <div class="mb-4 vol-block" data-series="gs4" style="--vol-accent:#dd8a2c">
-      <div class="vol-head">
-        <span class="vol-mark">04</span>
-        <div>
-          <h2>GS4 卷 · 风车</h2>
-          <div class="vol-sub">WINDMILL VOLUME</div>
-        </div>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 连载</span>
-            <h4>风车 · 第一幕起</h4>
-            <p>写「回来」这件事：同一座城市、隔了多年、人变了多少。</p>
-            <div class="progress-line"><span style="width:0%"></span></div>
-            <div class="work-meta"><span>进度 0 / 待定</span><span>骨架</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">● 短篇</span>
-            <h4>短篇位</h4>
-            <p>重逢、旧路、一个还开着的小店。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <div class="work-card">
-            <span class="work-tag">○ 未采用稿</span>
-            <h4>废稿与设定笔记</h4>
-            <p>换过的重逢时机、被删的旧作关联、地图笔记。</p>
-            <div class="work-meta" style="margin-top:auto"><span>空位</span><span>待开</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="emptyState" class="text-center py-5" hidden>
-      <div class="text-soft" style="font-size:.9rem">这个筛选下暂时没有作品。换个系列看看。</div>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-6">
-        <div class="footer-mark mb-2">GS FAN ATLAS</div>
-        <div class="footer-note">
-          《心跳回忆 Girl's Side》系列角色与设定版权归 KONAMI 所有。<br>
-          本站为非官方同人站，不作商业用途，站内图形均为自制。
-        </div>
-      </div>
-      <div class="col-md-6 text-md-end">
-        <div class="d-flex gap-3 justify-content-md-end" style="font-size:.8rem">
-          <a href="../gs1/">GS1</a><a href="../gs2/">GS2</a><a href="../gs3/">GS3</a><a href="../gs4/">GS4</a>
-        </div>
-        <div class="mt-3" style="font-size:.76rem">© 2026 micvchan</div>
-      </div>
-    </div>
+    <nav>
+      <a href="../gs1/">GS1</a><a href="../gs2/">GS2</a><a href="../gs3/">GS3</a><a href="../gs4/">GS4</a><a href="../archive/">资料馆</a><a href="../creation/">创作归档</a>
+    </nav>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-</button>
-
-<script src="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/site.js"></script>
-<script>
-(function () {
-  var activeFilter = "all";
-  var chips = document.querySelectorAll("#seriesFilter .filter-chip");
-  var grid = document.getElementById("volGrid");
-  var empty = document.getElementById("emptyState");
-
-  var q = new URLSearchParams(location.search).get("series");
-  if (q && ["gs1", "gs2", "gs3", "gs4"].indexOf(q) > -1) {
-    activeFilter = q;
-    chips.forEach(function (c) { c.classList.toggle("active", c.dataset.filter === q); });
-  }
-
-  function apply() {
-    var blocks = grid.querySelectorAll(".vol-block");
-    var visible = 0;
-    blocks.forEach(function (b) {
-      var ok = activeFilter === "all" || b.dataset.series === activeFilter;
-      b.hidden = !ok;
-      if (ok) visible++;
-    });
-    empty.hidden = visible > 0;
-  }
-
-  chips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      chips.forEach(function (x) { x.classList.remove("active"); });
-      c.classList.add("active");
-      activeFilter = c.dataset.filter;
-      apply();
-    });
-  });
-
-  apply();
-})();
-</script>
 </body>
 </html>

@@ -10,40 +10,41 @@
 
 ```
 /
-├── index.html          首页：四系列入口 + 资料馆 / 创作归档入口
-├── gs1/index.html      GS1 · 幸运草（绿 #4b8b3b）
-├── gs2/index.html      GS2 · 海螺（蓝 #16688f）
-├── gs3/index.html      GS3 · 樱草（粉 #c0557e）
-├── gs4/index.html      GS4 · 风车（橙 #dd8a2c）
-├── archive/index.html  资料馆：六柜，按系列筛选 + 搜索
-├── creation/index.html 创作归档：四卷，按系列筛选
+├── index.html           首页：主视觉 + 四册整幅入口 + 资料馆 / 创作归档
+├── gs1/index.html       GS1 · 四叶草（绿 #5e9c3f）
+├── gs2/index.html       GS2 · 海螺（蓝 #1d6f9c）
+├── gs3/index.html       GS3 · 樱草（粉 #cf5a86）
+├── gs4/index.html       GS4 · 风车（橙 #e8830f）
+├── archive/index.html   资料馆：六柜，悬停展开柜内分区
+├── creation/index.html  创作归档：四卷 × 连载 / 短篇 / 未采用稿
 ├── assets/
-│   ├── css/theme.css   四套主题变量 + 全部样式
-│   ├── js/site.js      明暗切换 / 阅读进度 / 入场动画 / 锚点高亮 / 目录弹层
+│   ├── css/theme.css    四套主题变量 + 全部样式
+│   ├── js/site.js       明暗切换 / 阅读进度 / 入场 / 锚点高亮 / 筛选
 │   └── favicon.svg
-├── .nojekyll           让 GitHub Pages 不跑 Jekyll
+├── .nojekyll            让 GitHub Pages 不跑 Jekyll
 └── README.md
 ```
 
 ## 技术栈
 
-- **Bootstrap 5.3.3**（jsDelivr CDN）：只取栅格、Modal、Offcanvas 等组件
+- **Bootstrap 5.3.3**（jsDelivr CDN）：只取 Offcanvas 等组件与少量工具类
 - **原生 JS**：无框架、无构建、无 npm 依赖
-- **自绘 SVG**：四叶草 / 海螺 / 樱草 / 风车及全部图标
+- **自绘 SVG**：四叶草 / 海螺 / 樱草 / 风车及全部图标，海螺由参数化螺旋生成
 - 主题色由 `assets/css/theme.css` 顶部的 CSS 变量控制，按 `<body data-series="gs1">` 切换
+- 淡色底 `--accent-soft` 由 `color-mix()` 从主题色自动派生，暗色下自动变深
 - 明暗模式写在 `<html data-mode="dark">`，选择记在 `localStorage`
 
 ## 改内容
 
-- **换主题色**：改 `theme.css` 里对应 `body[data-series="..."]` 的变量块；暗色在同名 `html[data-mode="dark"] body[...]` 块
-- **加目录条目**：在系列页复制一个 `.toc-card`，改 `data-toc` / `data-toc-desc` / `data-toc-plan`
-- **加资料条目**：在 `archive/index.html` 对应柜子里复制一个 `.cab-row`，`data-series` 填系列，链接指向具体页
-- **加作品**：在 `creation/index.html` 对应 `.vol-block` 里复制一个 `.work-card`
-- 新增系列页时，导航（桌面 + offcanvas）和页脚的链接要一起补
+- **换主题色**：改 `theme.css` 里对应 `body[data-series="..."]` 的 `--accent` / `--accent-deep`；淡色底不用手填
+- **加目录条目**：在系列页对应 `.toc` 里复制一行 `.toc-row`，改 `.no` 与 `.nm`
+- **加资料柜**：在 `archive/index.html` 里复制一个 `.case`，`.case-main` 写柜名与英文，`.case-sub` 放分区标签
+- **加作品**：在 `creation/index.html` 对应 `.vol` 里把 `.vol-item` 的 `—` 换成标题 + 链接
+- 新增页面时，桌面导航、offcanvas 菜单、页脚三处链接要一起补
 
 ## 部署
 
-仓库推送到 `main` 后，在 Settings → Pages 里选 `main` 分支根目录即可。
+仓库推送到 `main` 后，Pages 会按 `main` 分支根目录自动构建。
 
 ```bash
 git add -A
