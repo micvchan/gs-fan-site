@@ -120,8 +120,9 @@
 
     function collect() {
       items = [];
-      [].slice.call(document.querySelectorAll("main section[id], .char-card")).forEach(function (el) {
-        if (el.classList.contains("char-card")) {
+      [].slice.call(document.querySelectorAll("main section[id], .char-card, .char-page")).forEach(function (el) {
+        var isCard = el.classList.contains("char-card") || el.classList.contains("char-page");
+        if (isCard) {
           items.push({ el: el, title: cardName(el), type: "card" });
           el.querySelectorAll(".char-spoiler, .char-ward").forEach(function (node, i) {
             if (node.classList.contains("char-ward")) {

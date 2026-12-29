@@ -569,7 +569,7 @@ html[data-mode="dark"] .hero-deco { opacity: .1; }
 .date-rate i { font-style: normal; font-weight: 700; }
 .rate-good { background: #3f7d2e; color: #fff; }
 .rate-ok { background: #e7f3e0; color: #3f7d2e; }
-.rate-mid { background: #eee; color: #777; }
+.rate-mid { background: #eee; color: var(--ink-2); }
 .rate-bad { background: #fdeceb; color: #c0392b; }
 .rate-worst { background: #b3261e; color: #fff; }
 .rate-heart { background: #fdeef3; color: #cf5a86; border: 1px dashed #cf5a86; }
@@ -906,3 +906,22 @@ body.sheet .tops { opacity: 0; pointer-events: none; }
   .navrail, .navcard { display: none !important; }
   .navtop { display: block; }
 }
+
+/* ---------- 角色列表与独立页 ---------- */
+.char-link-list { display: grid; gap: 4px; }
+.char-link {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: .06em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 2px;
+  transition: color .2s var(--ease), padding-left .2s var(--ease);
+}
+.char-link:hover { color: var(--accent); padding-left: 8px; }
+
+.char-breadcrumb { margin-bottom: 22px; }
+.char-breadcrumb a { font-size: 13px; color: var(--ink-2); }
+.char-breadcrumb a:hover { color: var(--accent); }
+.char-page-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.char-page-head .char-name { font-size: clamp(1.8rem, 4vw, 2.4rem); }
