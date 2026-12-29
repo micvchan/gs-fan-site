@@ -81,6 +81,173 @@
     spy();
   }
 
+  /* ---------- 本篇段落导航（侧栏刻度 + 窄屏抽屉 + 回顶部环） ---------- */
+  (function () {
+    var rail = document.getElementById("navrail");
+    var card = document.getElementById("navcard");
+    var sheet = document.getElementById("navsheet");
+    var topBar = document.getElementById("navtop");
+    var navBtn = document.getElementById("navbtn");
+    var navNow = document.getElementById("navnow");
+    var navPg = document.getElementById("navpg");
+    var tops = document.getElementById("tops");
+    if (!rail || !card || !sheet || !tops) return;
+    var fg = tops.querySelector(".tk-fg");
+
+    var items = [];
+    var ticks = [];
+    var LEN = 119.4;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function text(el) { return (el.textContent || "").trim(); }
+    function sectionTitle(el) {
+      var h = el.querySelector(".section-head h2, h2");
+      return h ? text(h) : text(el);
+    }
+    function cardName(el) {
+      var n = el.querySelector(".char-name");
+      if (!n) return text(el);
+      var first = n.childNodes[0];
+      return first && first.nodeType === 3 ? first.textContent.trim() : text(n);
+    }
+    function spoilTitle(el) {
+      var s = el.querySelector("summary");
+      return s ? text(s).replace(/（点开展开）/, "").trim() : text(el);
+    }
+    function typeLabel(t) {
+      return t === "section" ? "章节" : t === "card" ? "人物" : t === "ward" ? "服装" : "折叠";
+    }
+
+    function collect() {
+      items = [];
+      [].slice.call(document.querySelectorAll("main section[id], .char-card")).forEach(function (el) {
+        if (el.classList.contains("char-card")) {
+          items.push({ el: el, title: cardName(el), type: "card" });
+          el.querySelectorAll(".char-spoiler, .char-ward").forEach(function (node, i) {
+            if (node.classList.contains("char-ward")) {
+              if (!node.id) node.id = "ward-" + el.id;
+              items.push({ el: node, title: "服装偏好", type: "ward" });
+            } else {
+              if (!node.id) node.id = "spoiler-" + el.id + "-" + i;
+              items.push({ el: node, title: spoilTitle(node), type: "spoiler" });
+            }
+          });
+        } else {
+          var title = el.id === "overview" ? "概览" : sectionTitle(el);
+          items.push({ el: el, title: title, type: "section" });
+        }
+      });
+    }
+
+    function render() {
+      rail.innerHTML = "";
+      sheet.innerHTML = "";
+      ticks = [];
+      items.forEach(function (it, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "tick t-" + it.type;
+        b.addEventListener("click", function () { jump(i); });
+        b.addEventListener("mouseenter", function () { showCard(it, i); });
+        b.addEventListener("mouseleave", hideCard);
+        rail.appendChild(b);
+        ticks.push(b);
+
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "nsitem";
+        var k = document.createElement("span");
+        k.className = "k";
+        k.textContent = typeLabel(it.type);
+        var x = document.createElement("span");
+        x.className = "x";
+        x.textContent = it.title;
+        row.appendChild(k);
+        row.appendChild(x);
+        row.addEventListener("click", function () { jump(i); });
+        sheet.appendChild(row);
+      });
+      var many = items.length >= 3;
+      rail.classList.toggle("on", many);
+      if (topBar) topBar.hidden = !many;
+    }
+
+    function jump(i) {
+      var it = items[i];
+      if (!it) return;
+      it.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      closeSheet();
+      hideCard();
+    }
+
+    function showCard(it, i) {
+      if (window.innerWidth < 900) return;
+      card.innerHTML = "";
+      var k = document.createElement("div");
+      k.className = "k";
+      k.innerHTML = '<i class="d-' + it.type + '"></i>';
+      k.appendChild(document.createTextNode(typeLabel(it.type) + " · " + (i + 1) + "/" + items.length));
+      var x = document.createElement("div");
+      x.className = "x";
+      x.textContent = it.title;
+      card.appendChild(k);
+      card.appendChild(x);
+      card.classList.add("on");
+      var r = ticks[i].getBoundingClientRect();
+      var h = card.offsetHeight, w = card.offsetWidth;
+      var left = r.right + 14;
+      if (left + w > window.innerWidth - 12) left = r.left - w - 14;
+      var top = r.top + r.height / 2 - h / 2;
+      top = Math.max(12, Math.min(window.innerHeight - h - 12, top));
+      card.style.left = Math.max(8, left) + "px";
+      card.style.top = top + "px";
+    }
+    function hideCard() { card.classList.remove("on"); }
+
+    function closeSheet() { document.body.classList.remove("sheet"); }
+
+    function update() {
+      if (!items.length) return;
+      var idx = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].el.getBoundingClientRect().top <= 130) idx = i;
+      }
+      ticks.forEach(function (t, i) { t.classList.toggle("act", i === idx); });
+      if (navNow) navNow.textContent = items[idx].title;
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, h.scrollY / max)) : 0;
+      if (navPg) navPg.style.width = (p * 100).toFixed(1) + "%";
+      if (fg) fg.style.strokeDashoffset = (LEN * (1 - p)).toFixed(1);
+      tops.classList.toggle("on", h.scrollY > 240);
+    }
+
+    var tick = false;
+    function onScroll() {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(function () { tick = false; update(); });
+    }
+
+    if (navBtn) navBtn.addEventListener("click", function () { document.body.classList.toggle("sheet"); });
+    document.addEventListener("click", function (e) {
+      if (document.body.classList.contains("sheet") &&
+        !e.target.closest("#navsheet") && !e.target.closest("#navbtn")) closeSheet();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeSheet(); hideCard(); }
+    });
+    tops.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { hideCard(); });
+
+    collect();
+    render();
+    update();
+  })();
+
   /* ---------- 首页 hero 视差 ---------- */
   var decos = document.querySelectorAll(".hero-deco");
   if (decos.length && window.matchMedia("(pointer:fine)").matches) {
