@@ -3,6 +3,21 @@
    版式参考 KONAMI 官方站：整幅主视觉、白底、细线、少字
    ======================================================== */
 
+@font-face {
+  font-family: "GS Serif";
+  src: url("../fonts/gs-serif-regular.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GS Serif";
+  src: url("../fonts/gs-serif-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
@@ -15,7 +30,7 @@
   --accent: #2e5e4e;
   --accent-deep: #1e4036;
   --accent-soft: #eff4f0;
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif JP", "Noto Serif TC", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Songti SC", "SimSun", "STSong", serif;
+  --font-serif: "GS Serif", "Noto Serif SC", "Source Han Serif SC", "Noto Serif JP", "Noto Serif TC", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Songti SC", "SimSun", "STSong", serif;
   --font-sans: "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   --font-latin: Optima, "Palatino Linotype", Palatino, Georgia, serif;
   --topbar-h: 66px;
@@ -179,6 +194,7 @@ main { padding-top: var(--topbar-h); }
 .hero .hero-sub {
   margin-top: 26px;
   font-family: var(--font-serif);
+  font-weight: 500;
   font-size: clamp(13px, 1.6vw, 15px);
   letter-spacing: .3em;
   color: var(--ink-2);
@@ -241,6 +257,7 @@ html[data-mode="dark"] .hero-deco { opacity: .1; }
   position: absolute;
   left: 34px; top: 30px;
   font-family: var(--font-serif);
+  font-weight: 500;
   font-size: 13px;
   letter-spacing: .3em;
   color: var(--accent);
@@ -267,6 +284,7 @@ html[data-mode="dark"] .hero-deco { opacity: .1; }
 }
 .slot-motif-name {
   font-family: var(--font-serif);
+  font-weight: 500;
   font-size: 13px;
   letter-spacing: .34em;
   color: var(--accent);
@@ -540,7 +558,7 @@ html[data-mode="dark"] .chip[aria-pressed="true"] { background: var(--ink); colo
 .vol-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .vol-item { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
 .vol-item .k { font-size: 11px; letter-spacing: .24em; color: var(--ink-3); font-family: var(--font-latin); text-transform: uppercase; }
-.vol-item .v { margin-top: 12px; font-family: var(--font-serif); font-size: 15px; letter-spacing: .08em; color: var(--ink-2); }
+.vol-item .v { margin-top: 12px; font-family: var(--font-serif); font-weight: 500; font-size: 15px; letter-spacing: .08em; color: var(--ink-2); }
 
 /* ---------- 按钮 ---------- */
 .btn {

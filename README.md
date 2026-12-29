@@ -20,7 +20,9 @@
 ├── assets/
 │   ├── css/theme.css    四套主题变量 + 全部样式
 │   ├── js/site.js       明暗切换 / 阅读进度 / 入场 / 锚点高亮 / 筛选
+│   ├── fonts/           自托管衬线子集 woff2（500 / 700）+ OFL 许可证
 │   └── favicon.svg
+├── tools/make-fonts.py  重新生成字体子集（页面新增用字后重跑）
 ├── .nojekyll            让 GitHub Pages 不跑 Jekyll
 └── README.md
 ```
@@ -30,6 +32,7 @@
 - **Bootstrap 5.3.3**（jsDelivr CDN）：只取 Offcanvas 等组件与少量工具类
 - **原生 JS**：无框架、无构建、无 npm 依赖
 - **自绘 SVG**：四叶草 / 海螺 / 樱草 / 风车及全部图标，海螺由参数化螺旋生成
+- **自托管衬线字体**：`assets/fonts/` 内是 Noto Serif SC 的子集 woff2（常规 500、粗体 700），手机与电脑加载同一套，不依赖设备本地字体；未收录的字再回退系统衬线
 - 主题色由 `assets/css/theme.css` 顶部的 CSS 变量控制，按 `<body data-series="gs1">` 切换
 - 淡色底 `--accent-soft` 由 `color-mix()` 从主题色自动派生，暗色下自动变深
 - 明暗模式写在 `<html data-mode="dark">`，选择记在 `localStorage`
@@ -40,6 +43,7 @@
 - **加目录条目**：在系列页对应 `.toc` 里复制一行 `.toc-row`，改 `.no` 与 `.nm`
 - **加资料柜**：在 `archive/index.html` 里复制一个 `.case`，`.case-main` 写柜名与英文，`.case-sub` 放分区标签
 - **加作品**：在 `creation/index.html` 对应 `.vol` 里把 `.vol-item` 的 `—` 换成标题 + 链接
+- **新增用字**：页面出现子集没收录的汉字、假名或标点时，跑 `tools/make-fonts.py` 重新生成 woff2，一并提交
 - 新增页面时，桌面导航、offcanvas 菜单、页脚三处链接要一起补
 
 ## 部署
