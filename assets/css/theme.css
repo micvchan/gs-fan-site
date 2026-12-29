@@ -15,7 +15,7 @@
   --accent: #2e5e4e;
   --accent-deep: #1e4036;
   --accent-soft: #eff4f0;
-  --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Songti SC", "SimSun", "STSong", serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif JP", "Noto Serif TC", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Songti SC", "SimSun", "STSong", serif;
   --font-sans: "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   --font-latin: Optima, "Palatino Linotype", Palatino, Georgia, serif;
   --topbar-h: 66px;
