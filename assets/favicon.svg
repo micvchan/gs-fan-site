@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#4b8b3b"/>
+  <g fill="#f3f7ec" transform="translate(32 32) scale(0.62) translate(-50 -50)">
+    <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z"/>
+    <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(90 50 50)"/>
+    <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(180 50 50)"/>
+    <path d="M50 50C34 46 28 30 40 26c6-2 10 4 10 10 0-6 4-12 10-10 12 4 6 20-10 24Z" transform="rotate(270 50 50)"/>
+  </g>
+</svg>

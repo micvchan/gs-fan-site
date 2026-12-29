@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS4 · 风车 —— 心跳回忆 GS 同人站</title>
+<meta name="description" content="心跳回忆 Girl's Side 第四部的同人站分册：风车主题，收录系列概览、角色档案、事件与 CG、攻略数值、同人连载。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body data-series="gs4">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-nav">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+    <a class="nav-brand" href="../">
+      <span class="nav-brand-mark">GS</span>
+      <span>心跳回忆 GS 同人站</span>
+    </a>
+    <nav class="d-none d-lg-flex align-items-center">
+      <a class="nav-link-custom" href="../">首页</a>
+      <a class="nav-link-custom" href="../gs1/">GS1</a>
+      <a class="nav-link-custom" href="../gs2/">GS2</a>
+      <a class="nav-link-custom" href="../gs3/">GS3</a>
+      <a class="nav-link-custom active" href="./">GS4</a>
+      <a class="nav-link-custom" href="../archive/">资料馆</a>
+      <a class="nav-link-custom" href="../creation/">创作归档</a>
+    </nav>
+    <div class="d-flex align-items-center gap-2">
+      <button class="nav-icon-btn" id="modeToggle" type="button" aria-label="切换明暗模式">
+        <svg id="modeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></svg>
+      </button>
+      <button class="nav-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="打开菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" style="background:var(--paper);color:var(--ink);max-width:280px">
+  <div class="offcanvas-header">
+    <span class="footer-mark">GS FAN ATLAS</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="d-flex flex-column gap-1">
+      <a class="py-2" href="../">首页</a>
+      <a class="py-2" href="../gs1/">GS1 · 幸运草</a>
+      <a class="py-2" href="../gs2/">GS2 · 海螺</a>
+      <a class="py-2" href="../gs3/">GS3 · 樱草</a>
+      <a class="py-2" href="./">GS4 · 风车</a>
+      <hr class="divider-soft my-2">
+      <a class="py-2" href="../archive/">资料馆</a>
+      <a class="py-2" href="../creation/">创作归档</a>
+    </div>
+  </div>
+</div>
+
+<section class="series-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7 series-hero-inner">
+        <div class="eyebrow">Book 04 · Windmill</div>
+        <h1 class="series-hero-title">GS4 · 风车</h1>
+        <div class="series-hero-sub">风中新篇 · 第四部</div>
+        <p class="series-hero-desc">
+          风车转过四季，把振翅市的风重新吹起来。第四部是系列中断了多年之后的新篇，
+          地图、系统、联络方式都换了代，但三年制的骨架还在。这一册是暖橙配天蓝，
+          暖的是重逢，蓝的是那阵没停过的风。
+        </p>
+        <div class="motif-keys">
+          <span class="motif-key">风车</span>
+          <span class="motif-key">振翅市</span>
+          <span class="motif-key">2021 新篇</span>
+          <span class="motif-key">重逢</span>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center text-lg-end">
+        <svg class="series-motif" viewBox="0 0 200 200" aria-hidden="true">
+          <g transform="translate(100 88)">
+            <g class="spin" style="animation-duration:18s" fill="currentColor">
+              <path d="M0 0 0 -64c26 6 32 37 0 58Z" opacity=".95"/>
+              <path d="M0 0 0 -64c26 6 32 37 0 58Z" transform="rotate(90)" opacity=".8"/>
+              <path d="M0 0 0 -64c26 6 32 37 0 58Z" transform="rotate(180)" opacity=".65"/>
+              <path d="M0 0 0 -64c26 6 32 37 0 58Z" transform="rotate(270)" opacity=".8"/>
+            </g>
+            <circle r="7" style="fill:var(--accent-2)"/>
+          </g>
+          <path d="M86 96 114 96 106 162 94 162Z" fill="currentColor" opacity=".22"/>
+          <rect x="96.5" y="114" width="7" height="11" rx="2" fill="var(--accent-2)" opacity=".55"/>
+          <rect x="96.5" y="134" width="7" height="11" rx="2" fill="var(--accent-2)" opacity=".55"/>
+          <path d="M90 163h20" stroke="currentColor" stroke-width="2" opacity=".35"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sub-nav">
+  <div class="container sub-nav-inner">
+    <a href="#intro">介绍</a>
+    <a href="#toc">目录</a>
+    <a href="#related">资料与创作</a>
+  </div>
+</div>
+
+<section class="section" id="intro">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-8 reveal">
+        <div class="eyebrow mb-2">Introduction</div>
+        <h2 class="section-title">这一册收什么</h2>
+        <p class="text-soft" style="font-size:.95rem;line-height:2">
+          第四部的资料最新，也最杂：系统改过、地图扩过、联络方式换成手机那一套。
+          这一册的目录按"先跟上一部对照，再看这一部新增"的顺序排，免得拿旧经验硬套。
+        </p>
+        <p class="text-soft" style="font-size:.95rem;line-height:2">
+          同人这一册写"回来"这件事：隔了这么多年重新回到同一个城市，人变了多少、哪些没变。
+          开局严格照原作走，旧关系不抢在相认之前解开。
+        </p>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div class="p-3 rounded-4" style="background:var(--paper-2);border:1px solid var(--line)">
+          <div class="eyebrow mb-2">快览</div>
+          <div class="d-flex flex-column gap-2" style="font-size:.86rem">
+            <div class="d-flex justify-content-between"><span class="text-soft">系列</span><span>第 4 部</span></div>
+            <div class="d-flex justify-content-between"><span class="text-soft">主题图形</span><span>风车</span></div>
+            <div class="d-flex justify-content-between"><span class="text-soft">舞台</span><span>振翅市</span></div>
+            <div class="d-flex justify-content-between"><span class="text-soft">时间线</span><span>三年 / 逐月</span></div>
+            <div class="d-flex justify-content-between"><span class="text-soft">状态</span><span style="color:var(--accent)">整理中</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="toc">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Contents</div>
+      <h2 class="section-title">目录</h2>
+      <p class="section-desc">六个模块，点开看要收什么。现在是骨架，内容陆续往里填。</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-xl-4 reveal">
+        <button class="toc-card" type="button" data-toc="系列概览"
+          data-toc-desc="第四部的框架：新地图怎么走、系统相对上一部改了什么、手机时代的联络与情报怎么运转。"
+          data-toc-plan="时间轴总表 · 地图与场所 · 系统变更对照 · 每月关键节点">
+          <div class="toc-card-top"><span class="toc-idx">01</span><span class="toc-badge"><span class="dot"></span>骨架</span></div>
+          <h3>系列概览</h3>
+          <p>新地图、系统改了什么、手机时代的联络怎么转。</p>
+          <div class="toc-more">看收录范围
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="col-md-6 col-xl-4 reveal">
+        <button class="toc-card" type="button" data-toc="角色档案"
+          data-toc-desc="可攻略人物与主要配角，一人一页：资料、性格、偏好、好感条件。有旧作关联的角色注明关联点，不剧透过头。"
+          data-toc-plan="可攻略人物名录 · 配角名录 · 旧作关联说明 · 偏好与条件对照">
+          <div class="toc-card-top"><span class="toc-idx">02</span><span class="toc-badge"><span class="dot"></span>骨架</span></div>
+          <h3>角色档案</h3>
+          <p>一人一页，有旧作关联的注明关联点。</p>
+          <div class="toc-more">看收录范围
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="col-md-6 col-xl-4 reveal">
+        <button class="toc-card" type="button" data-toc="事件与 CG"
+          data-toc-desc="逐月事件表，标条件、场所、对应 CG 与 ADV。重逢相关的线单独一栏，标注解锁前置。"
+          data-toc-plan="逐月事件表 · 重逢线事件 · 条件速查 · CG 与 ADV 清单">
+          <div class="toc-card-top"><span class="toc-idx">03</span><span class="toc-badge"><span class="dot"></span>骨架</span></div>
+          <h3>事件与 CG</h3>
+          <p>重逢线单独一栏，标清解锁前置。</p>
+          <div class="toc-more">看收录范围
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="col-md-6 col-xl-4 reveal">
+        <button class="toc-card" type="button" data-toc="攻略与数值"
+          data-toc-desc="逐周路线：每周指令、当月采购、打工收入、能力数值目标。第四部的能力与换装规则单独列一页说明。"
+          data-toc-plan="逐月路线 · 每周指令 · 当月采购 · 能力数值 · 换装规则">
+          <div class="toc-card-top"><span class="toc-idx">04</span><span class="toc-badge"><span class="dot"></span>骨架</span></div>
+          <h3>攻略与数值</h3>
+          <p>逐周排，能力和换装规则单独一页说明。</p>
+          <div class="toc-more">看收录范围
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="col-md-6 col-xl-4 reveal">
+        <button class="toc-card" type="button" data-toc="同人连载"
+          data-toc-desc="本站原创，第三人称群像。写「回来」这件事：同一座城市、隔了多年、人变了多少。严格接原作开局。"
+          data-toc-plan="连载目录（按幕）· 时间线对照 · 人物视角索引 · 未采用稿">
+          <div class="toc-card-top"><span class="toc-idx">05</span><span class="toc-badge"><span class="dot"></span>骨架</span></div>
+          <h3>同人连载</h3>
+          <p>写「回来」这件事。按幕编号，进度标在目录上。</p>
+          <div class="toc-more">看收录范围
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="col-md-6 col-xl-4 reveal">
+        <button class="toc-card" type="button" data-toc="素材与索引"
+          data-toc-desc="自绘图形说明、地图与场所索引、人名称呼对照、系列缩写。写东西时查词用。"
+          data-toc-plan="自绘图形说明 · 地图场所索引 · 人名称呼对照 · 系列缩写">
+          <div class="toc-card-top"><span class="toc-idx">06</span><span class="toc-badge"><span class="dot"></span>骨架</span></div>
+          <h3>素材与索引</h3>
+          <p>图形说明、场所索引、称呼对照、系列缩写。</p>
+          <div class="toc-more">看收录范围
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="related">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Cross Links</div>
+      <h2 class="section-title">在别的库里找 GS4</h2>
+      <p class="section-desc">同一份资料会同时出现在系列页和公共库里。</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 reveal">
+        <a class="portal-card" href="../archive/?series=gs4">
+          <div class="portal-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
+          </div>
+          <div>
+            <h3>资料馆 · GS4 柜</h3>
+            <p>角色、事件、数值、台词索引。带筛选，直接落到这一部。</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 reveal">
+        <a class="portal-card" href="../creation/?series=gs4">
+          <div class="portal-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <div>
+            <h3>创作归档 · GS4 卷</h3>
+            <p>连载、回合存档、未采用稿。按幕编号，标着进度。</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a class="pager-link prev" href="../gs3/">
+        <div class="p-label">Previous</div>
+        <div class="p-name">GS3 · 樱草</div>
+      </a>
+      <a class="pager-link next" href="../archive/">
+        <div class="p-label">Next</div>
+        <div class="p-name">进资料馆</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-6">
+        <div class="footer-mark mb-2">GS FAN ATLAS</div>
+        <div class="footer-note">
+          《心跳回忆 Girl's Side》系列角色与设定版权归 KONAMI 所有。<br>
+          本站为非官方同人站，不作商业用途，站内图形均为自制。
+        </div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="d-flex gap-3 justify-content-md-end" style="font-size:.8rem">
+          <a href="../gs1/">GS1</a><a href="../gs2/">GS2</a><a href="../gs3/">GS3</a><a href="../gs4/">GS4</a>
+        </div>
+        <div class="mt-3" style="font-size:.76rem">© 2026 micvchan</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<div class="modal fade" id="tocModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title font-serif" id="tocModalTitle">模块</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+      </div>
+      <div class="modal-body" id="tocModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm rounded-pill px-3" data-bs-dismiss="modal" style="border:1px solid var(--line);color:var(--ink)">知道了</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
