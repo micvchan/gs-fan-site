@@ -1172,7 +1172,7 @@ p, li { text-wrap: pretty; }
   /* 窄屏用自动列宽：列按内容分配，挤不下就整张表在容器里横向滑，不再把汉字压成竖条 */
   .wiki-table.tf { table-layout: auto; }
   .wiki-table.tf col { width: auto !important; }
-  .wiki-table.tf th, .wiki-table.tf td { min-width: 7.5em; }
+  .wiki-table.tf th, .wiki-table.tf td { min-width: 8.5em; }
   .wiki-table.tf td:first-child { white-space: nowrap; }
   .wiki-table th { font-size: 10.5px; padding: 6px 5px; }
   .wiki-table td { padding: 6px 5px; line-height: 1.65; }
