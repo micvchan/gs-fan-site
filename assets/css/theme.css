@@ -610,6 +610,8 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .wiki-list li b { color: var(--ink); font-weight: 500; margin-right: 2px; }
 .wiki-list ul.wiki-list { margin: 4px 0 2px; }
 .wiki-list ul.wiki-list li { margin: 3px 0; }
+/* 短汉字括注黏成一块：窄栏里不许把「（雏菊）」拆成两行 */
+.nb { white-space: nowrap; }
 .wiki-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0 2px; border: 1px solid var(--line); }
 .wiki-table th { text-align: center; background: var(--paper-2); font-size: 11px; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; padding: 6px 10px; border: 1px solid var(--line); }
 .wiki-table td { padding: 7px 10px; border: 1px solid var(--line); vertical-align: top; color: var(--ink-2); line-height: 1.7; text-align: center; }
@@ -626,7 +628,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .wiki-table.tf.n3 { min-width: 460px; }
 .wiki-table.tf.n4 { min-width: 520px; }
 .wiki-table.tf.n5 { min-width: 600px; }
-.wiki-table.tf.n6 { min-width: 640px; }
+.wiki-table.tf.n6 { min-width: 790px; }
 .wiki-table.tf.n7 { min-width: 680px; }
 .wiki-table.tf.n8 { min-width: 720px; }
 .wiki-table.cg { min-width: 560px; }
@@ -1164,7 +1166,7 @@ p, li { text-wrap: pretty; }
   /* 窄屏用自动列宽：列按内容分配，挤不下就整张表在容器里横向滑，不再把汉字压成竖条 */
   .wiki-table.tf { table-layout: auto; }
   .wiki-table.tf col { width: auto !important; }
-  .wiki-table.tf th, .wiki-table.tf td { min-width: 5.2em; }
+  .wiki-table.tf th, .wiki-table.tf td { min-width: 7em; }
   .wiki-table.tf td:first-child { white-space: nowrap; }
   .wiki-table th { font-size: 10.5px; padding: 6px 8px; }
   .wiki-table td { padding: 6px 8px; line-height: 1.65; }
