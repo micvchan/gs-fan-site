@@ -66,6 +66,11 @@ body {
   letter-spacing: .02em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  /* 中文折行：开引号、开括号、开书名号不留在行末，闭符号不起行 */
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -545,7 +550,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.char-meta dd { margin: 0; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.char-meta dd { margin: 0; color: var(--ink); text-align: left; overflow-wrap: break-word; }
 @media (max-width: 640px) {
   .char-meta { grid-template-columns: 1fr; gap: 9px; }
   .char-meta div { font-size: 12.5px; grid-template-columns: .351fr 1fr; gap: 10px; }
@@ -615,7 +620,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 /* 统一列宽：生成时注入 colgroup，固定布局，长文折行，窄屏横向滚动不压竖排 */
 .wiki-table.tf { table-layout: fixed; }
-.wiki-table.tf th, .wiki-table.tf td { overflow-wrap: anywhere; word-break: break-word; }
+.wiki-table.tf th, .wiki-table.tf td { overflow-wrap: break-word; word-break: normal; line-break: strict; }
 .wiki-table.tf td:first-child { white-space: normal; }
 .wiki-table.tf.n2 { min-width: 380px; }
 .wiki-table.tf.n3 { min-width: 460px; }
@@ -647,7 +652,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .skin-list-item { display: grid; grid-template-columns: .276fr .448fr 1fr; gap: 2px 12px; color: var(--ink-2); line-height: 1.85; font-size: 13px; }
 .skin-list-item b { color: var(--ink); font-weight: 500; }
 .skin-when { display: block; font-size: 11px; letter-spacing: .12em; color: var(--ink-3); }
-.skin-how { color: var(--ink-2); overflow-wrap: anywhere; }
+.skin-how { color: var(--ink-2); overflow-wrap: break-word; }
 .skin-warn { color: var(--ink-3) !important; font-size: 12.5px; }
 .skin-quotes { display: grid; gap: 9px; margin-top: 12px; }
 .skin-q { display: grid; grid-template-columns: minmax(64px, 18%) 1fr; gap: 2px 12px; font-size: 13px; align-items: baseline; }
@@ -1107,7 +1112,8 @@ code {
   overflow-wrap: anywhere;
   word-break: break-all;
 }
-.wiki-entry p, .lib-lead, .sec-lead, .char-body p { overflow-wrap: anywhere; }
+p, li { text-wrap: pretty; }
+.wiki-entry p, .lib-lead, .sec-lead, .char-body p { overflow-wrap: break-word; }
 
 /* ========================================================
    手机版适配
