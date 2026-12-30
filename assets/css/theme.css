@@ -624,6 +624,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .wiki-table.tf.n6 { min-width: 640px; }
 .wiki-table.tf.n7 { min-width: 680px; }
 .wiki-table.tf.n8 { min-width: 720px; }
+.wiki-table.cg { min-width: 560px; }
 @media (max-width: 991px) {
   .wiki-table-group { overflow-x: auto; overflow-y: hidden; }
   .wiki-table-group-title { position: sticky; left: 0; }
