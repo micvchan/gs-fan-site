@@ -53,6 +53,20 @@
 - 数据源以 mono-iki 各作的日期页为主，silver-intention 与 atwiki 交叉核对；抓不到三选一表的角色只写一条事实说明，不编台词
 - 源站不给具体好感加减点数，页面也就不写点数，档位判定以实机为准
 
+## 生成流程
+
+页面由仓库外的生成器出图（`D:\Doubao\工作\_tmp\generate.py`），生成完必须再跑一遍后处理，否则表格固定列宽和角色页 CG 图鉴块会被盖掉。
+
+```
+cd D:\Doubao\工作\_tmp
+python _build.py          # 生成 + 后处理，可带卷名只跑某卷
+python _postfix.py        # 只补后处理，幂等，可反复跑
+```
+
+- `_postfix.py` 干两件事：给全站表格补 `table-layout: fixed` 与 `<colgroup>`，按表头签名套统一的列宽比例；把四卷角色页的 CG 区块换成按图鉴格排的表格。
+- 只跑 `generate.py` 不跑后处理，页面会退回自动布局，CG 块也会变回旧样子。重新生成后记得看一眼页面里有没有 `colgroup`。
+- 页面里的 `theme.css?v=` 版本戳由后处理统一改写，改了 CSS 就重跑一次，破浏览器缓存。
+
 ## 部署
 
 仓库推送到 `main` 后，Pages 会按 `main` 分支根目录自动构建。
