@@ -624,6 +624,8 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .wiki-table.tf { table-layout: fixed; }
 .wiki-table.tf th, .wiki-table.tf td { overflow-wrap: break-word; word-break: normal; line-break: strict; }
 .wiki-table.tf td:first-child { white-space: normal; }
+/* 原文与中文并成一列后只剩单列的表，别撑满整幅，收窄居中当名单看 */
+.wiki-table.tf.n1 { max-width: 520px; margin-left: auto; margin-right: auto; }
 .wiki-table.tf.n2 { min-width: 380px; }
 .wiki-table.tf.n3 { min-width: 460px; }
 .wiki-table.tf.n4 { min-width: 520px; }
