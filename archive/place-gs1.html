@@ -103,6 +103,7 @@
         <li><b>表的来源</b>：片区取游戏内 `_lang_ja/` 的 MapHelpRoot 系列键，场所取 MapHelpSpot，商店取 MapHelpShop，日文逐字照抄，只去掉菜单后缀「へ」。塔与观览车的名字另据 `habatakinet_news.json` 的新闻标题。</li>
         <li><b>开放日期怎么没写</b>：游戏内 `date_spot.json` 的 DateContentTable 只有 Period 数值数组（年月日成对，-1 表示不限），<b>没有</b>「1 年目 9 月 15 日以降」这种文本。站内角色页里那些日期是从攻略站整理的，属待核，这里不再重复虚构一遍。</li>
         <li><b>对不上的地方</b>：游戏内把临海公园当一个场所，砖道、塔、观览车是攻略站再分的细项；站内角色页沿用细项写法，两套并存，不互相覆盖。</li>
+        <li><b>场所数对不上的原因</b>：游戏内 `date_spot.json` 的 DateContentTable 去重后是 30 组「＋SpotId」，比场所名 27 个多。多出来的不是漏掉的名字，而是同一场所挂在好几个片区下（例如商店街在临海地区和繁华街各挂一次）。那张表里只有 、SpotId、ContentId 这类编号，<b>没有</b>场所名字段，名字只能从 MapHelp 系列键取，所以这里按名字列，不按编号列。</li>
         <li><b>还没收进来的</b>：只在特定角色线才开的地点，游戏内键里没有独立条目，等有据再补。</li>
       </ul>
       <p class="lib-ref">回到 <a href="../archive/">资料馆</a>　·　GS1 角色页：<a href="../gs1/#character">人物列表</a></p>
