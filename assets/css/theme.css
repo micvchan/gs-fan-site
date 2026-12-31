@@ -1174,11 +1174,11 @@ p, li { text-wrap: pretty; }
   .lib-tag { font-size: 10.5px; }
 
   .wiki-table { font-size: 12px; }
-  /* 窄屏用自动列宽：列按内容分配，挤不下就整张表在容器里横向滑，不再把汉字压成竖条 */
-  .wiki-table.tf { table-layout: auto; }
-  .wiki-table.tf col { width: auto !important; }
-  .wiki-table.tf th, .wiki-table.tf td { min-width: 8.5em; }
-  .wiki-table.tf td:first-child { white-space: nowrap; }
+  /* 两列表格按 colgroup 的比例分配宽度，不再横向滑动 */
+  .wiki-table.tf { table-layout: fixed; }
+  .wiki-table.tf col { width: auto; }
+  .wiki-table.tf th, .wiki-table.tf td { min-width: 0; overflow-wrap: break-word; }
+  .wiki-table.tf td:first-child { white-space: normal; }
   .wiki-table th { font-size: 10.5px; padding: 6px 5px; }
   .wiki-table td { padding: 6px 5px; line-height: 1.65; }
   .wiki-list { padding-left: 16px; }
@@ -1261,4 +1261,23 @@ html[data-mode="dark"] .pill--web { background: rgba(130,180,200,.14); color: #a
 @media (max-width: 600px) {
   .skin-tips li { font-size: 12px; }
   .skin-say .date-jp { font-size: 11px; }
+}
+
+/* 手机端：三列以上的表改成竖排卡片，首格当标题居中，其余字段带小标签左对齐 */
+@media (max-width: 640px) {
+  .wiki-table.tf { min-width: 0 !important; width: 100%; }
+  .wiki-table.tf.stack { display: block; border: 0; background: none; font-size: 13px; }
+  .wiki-table.tf.stack thead { display: none; }
+  .wiki-table.tf.stack tbody { display: block; }
+  .wiki-table.tf.stack tr { display: block; margin: 0 0 12px; padding: 12px 14px 10px;
+    border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.5); }
+  html[data-mode="dark"] .wiki-table.tf.stack tr { background: rgba(255,255,255,.03); }
+  .wiki-table.tf.stack td { display: block; border: 0; min-width: 0; padding: 4px 0;
+    text-align: left; line-height: 1.7; }
+  .wiki-table.tf.stack td::before { content: attr(data-label); display: block; margin-bottom: 1px;
+    color: var(--ink-3); font-size: .78em; letter-spacing: .08em; }
+  .wiki-table.tf.stack td:first-child { padding: 0 0 9px; margin-bottom: 8px; text-align: center;
+    border-bottom: 1px dashed var(--line); font-size: 14px; white-space: normal; }
+  .wiki-table.tf.stack td:first-child::before { display: none; }
+  .wiki-table.tf.stack td[data-label=""]::before { display: none; }
 }
