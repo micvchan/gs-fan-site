@@ -12,11 +12,11 @@
 </head>
 <body data-series="" data-page="archive">
 
+<div class="progress" aria-hidden="true"></div>
 
-
-
-
-
+<div class="navrail" id="navrail" aria-hidden="true"></div>
+<div class="navcard" id="navcard" role="tooltip"></div>
+<div class="navsheet" id="navsheet" aria-hidden="true"></div>
 <div class="navtop" id="navtop" hidden>
   <button type="button" id="navbtn" aria-label="展开本篇导航"><span class="lbl">本篇导航</span><span id="navnow"></span><b class="chev" aria-hidden="true"></b></button>
   <div class="pg"><b id="navpg"></b></div>
@@ -74,7 +74,7 @@
 
   <section class="section section--tight">
     <div class="wrap">
-      <p class="lib-lead">站里已有的资料按门类归在这里。每节给一句说明和直达链接，进到系列页的对应区块或角色页的折叠块。</p>
+      <p class="lib-lead">资料按门类归在这里，每节一句说明加直达入口。</p>
       <div class="lib-list">
         <article class="lib-sec">
           <h3>攻略数据<em>Guide</em></h3>
@@ -133,11 +133,8 @@
     <div class="wrap">
       <div class="section-head"><span class="idx">Sources</span><h2>数据口径与出处</h2></div>
       <ul class="lib-notes">
-<li><b>数值口径</b>：以游戏内资料为准。日期、门槛、价格这类可以逐条落表的数字，按游戏内资料填。</li>
-<li><b>与外部攻略站冲突时</b></li>
-<li><b>尚未复核的部分</b>：GS1–GS4 的攻略、服装、事件三节当初是按公开攻略站整理的（各节开头也是这么写的），还没逐条回到游戏内核对。</li>
-<li><b>文字描述</b>：角色背景、关系、台词意译以原作与官方设定为准，攻略站只用来核对日期与条件。</li>
-<li><b>缺项怎么处理</b></li>
+<li><b>数值口径</b>：日期、门槛、价格这类能逐条落表的数字，按游戏内资料填。</li>
+<li><b>文字描述</b>：角色背景、关系、台词意译以原作与官方设定为准，外部攻略站只用来核对日期与条件。</li>
       </ul>
       <p class="lib-ref">外部参考：<a href="https://w.atwiki.jp/4thheart/" target="_blank" rel="noopener">ときめきメモリアルGirl's Side 4th Heart@wiki</a>（心跳回忆 Girl's Side 4th Heart 攻略 Wiki，atwiki）</p>
     </div>
@@ -147,13 +144,12 @@
     <div class="wrap">
       <div class="section-head"><span class="idx">Log</span><h2>更新记录</h2></div>
       <dl class="lib-log">
-        <div class="lib-log-row"><dt>2026-12-31</dt><dd>资料馆：新增花椿一族考证页，正常线（官方文本＋台词行号）、网上二手考察、灵异与神道两种推解读分开成章，推断一律标明非官方设定；家族页加入口。</dd></div>
+        <div class="lib-log-row"><dt>2026-12-31</dt><dd>资料馆：新增花椿一族考证页，正常线与网上二手考察、灵异、神道几种推断分开成章，推断一律标明非官方设定；家族页加入口。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>资料馆：新增花椿一族专题页，四代成员、称呼、产业、爱称制度与 GS4 超能力归到一处；全站译名统一为「花椿华莲」。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>资料馆：新增 ADV 事件名对照页（GS1 60 条、GS4 40 条，日文照游戏内原文）；GS1 地点页补场所数与 分组的差异说明；术语页补 CG 正式名与服装日文原名查不到的两条。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>GS3/GS4 其他配角合并档：一人一小节并成一张人物一览表，句子原样搬入，不删资料；顺带修好 char-body 标记写坏 class 属性的问题。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>角色页：四档关系写法补上数值口径——四档仍按攻略站写，另交代游戏内只有ときめき度（Love）与友好度（Friend）两支数值。</dd></div>
-        <div class="lib-log-row"><dt>2026-12-30</dt><dd>资料馆：GS1 地点表与术语表按游戏内原文重写——片区、场所、商店分表，日文照字面抄；术语补上好感度两支参数、大接近模式、结局名与全角半角的坑。</dd></div>
-        <div class="lib-log-row"><dt>2026-12-30</dt><dd></dd></div>
+        <div class="lib-log-row"><dt>2026-12-30</dt><dd>资料馆：GS1 地点表与术语表按游戏内原文重写——片区、场所、商店分表，日文照字面抄；术语补上好感度两支参数、大接近模式、结局名与全角半角的差别。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>资料馆：把「收录中」占位换成可用的目录页——分节入口、数据口径与出处、更新记录。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>首页：四册入口卡删掉一句简介，封面底部那条竖线一并去掉，卡片只留编号、代表物、册名、标题、短横线与进入箭头。</dd></div>
         <div class="lib-log-row"><dt>2026-12-30</dt><dd>海螺：换成自绘的海螺图形，螺塔尖、体螺层、壳口、缝合线、尾水管齐备，曲线全为三次贝塞尔，等比放大补足墨量到与四叶草同档；首页卡、GS2 系列页、开场动画共用同一枚。</dd></div>
