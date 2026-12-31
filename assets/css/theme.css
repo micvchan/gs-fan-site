@@ -1230,3 +1230,35 @@ html[data-mode="dark"] .pill--fact { background: rgba(210,180,130,.16); color: #
 html[data-mode="dark"] .pill--infer { background: rgba(165,155,215,.16); color: #c3bae4; }
 html[data-mode="dark"] .pill--web { background: rgba(130,180,200,.14); color: #a9cbd4; }
 @media (max-width: 600px) { .ev-jp { font-size: .82em; line-height: 1.8; } }
+
+/* 不可攻略角色：评级图例 / 地点标签 / 作品列 */
+.char-note-block { margin: 4px 0 2px; }
+.date-legend-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 10px; }
+.date-label { font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; flex: none; }
+.date-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.date-legend li { margin: 0; }
+.date-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.85; margin: 0 0 14px; }
+.date-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.date-tags li { margin: 0; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.7; white-space: nowrap; }
+.date-work { text-align: center; color: var(--ink-2); font-size: 12.5px; line-height: 1.8; }
+@media (max-width: 600px) {
+  .date-legend { gap: 5px; }
+  .date-tags { gap: 5px; }
+  .date-tags li { font-size: 12px; padding: 2px 9px; }
+}
+
+/* 不可攻略角色：触摸要点与台词表 */
+.skin-tips { margin: 0 0 12px; padding-left: 18px; }
+.skin-tips li { margin: 5px 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.85; }
+.skin-tips li b { color: var(--ink); font-weight: 500; margin-right: 6px; }
+.skin-tips li em { font-style: normal; }
+.skin-kind { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-3); }
+.skin-say .date-zh { display: block; text-align: center; line-height: 1.85; }
+.skin-say .date-jp { display: block; margin-top: 3px; color: var(--ink-3);
+  font-family: var(--font-serif); font-size: 11.5px; line-height: 1.8; text-align: center; }
+.skin-delta { text-align: center; font-size: 12px; color: var(--ink-2); }
+@media (max-width: 600px) {
+  .skin-tips li { font-size: 12px; }
+  .skin-say .date-jp { font-size: 11px; }
+}
