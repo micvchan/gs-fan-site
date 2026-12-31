@@ -620,7 +620,7 @@ th.wp, td.wp { text-wrap: pretty; }
 .wiki-table th { text-align: center; background: var(--paper-2); font-size: 11px; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; padding: 6px 10px; border: 1px solid var(--line); }
 .wiki-table td { padding: 7px 10px; border: 1px solid var(--line); vertical-align: top; color: var(--ink-2); line-height: 1.7; text-align: center; }
 .wiki-table td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
-.wiki-table-group { margin: 6px 0; }
+.wiki-table-group { margin: 6px 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 /* 表格底部留白：正文按与上方一致的距离（26px），小节标题再松开一些，别贴着表格 */
 .wiki-table-group + .lib-lead,
 .wiki-table-group + .sec-lead,
@@ -1219,3 +1219,14 @@ p, li { text-wrap: pretty; }
   .wiki-table td { padding: 5px 7px; }
   .topbar .brand span { display: none; }
 }
+/* ---- 资料馆考证页：证据胶囊与原文小字 ---- */
+.pill { display: inline-block; margin: 0 .5em 0 0; padding: .08em .58em .12em; border-radius: 999px; font-size: .7em; font-weight: 600; letter-spacing: .05em; line-height: 1.55; vertical-align: .12em; white-space: nowrap; }
+.pill--fact { background: rgba(150,120,80,.16); color: #6d5a3f; }
+.pill--infer { background: rgba(120,108,160,.16); color: #5b5180; }
+.pill--web { background: rgba(74,118,134,.14); color: #3f636e; }
+.wiki-list li.ev { color: var(--ink); }
+.ev-jp { display: block; margin-top: .34em; color: var(--ink-3); font-family: var(--font-serif); font-size: .85em; line-height: 1.85; }
+html[data-mode="dark"] .pill--fact { background: rgba(210,180,130,.16); color: #d8c3a0; }
+html[data-mode="dark"] .pill--infer { background: rgba(165,155,215,.16); color: #c3bae4; }
+html[data-mode="dark"] .pill--web { background: rgba(130,180,200,.14); color: #a9cbd4; }
+@media (max-width: 600px) { .ev-jp { font-size: .82em; line-height: 1.8; } }
